@@ -1,0 +1,91 @@
+"""Task service — business logic for task CRUD operations."""
+
+from datetime import datetime
+from typing import List, Optional
+from src.models.task import Task, Status, Priority
+from src.core.database import Database
+
+
+class TaskService:
+    def __init__(self, db: Database):
+        self.db = db
+
+    def create(self, title: str, description: str = "",
+               priority: str = "medium", assignee: str = "",
+               project_id: int = None, due_date: str = None) -> dict:
+        now = datetime.utcnow().isoformat()
+        cursor = self.db.execute(
+            """INSERT INTO tasks (title, description, priority, status,
+               assignee, project_id, due_date, created_at, updated_at)
+               VALUES (?, ?, ?, 'todo', ?, ?, ?, ?, ?)""",
+            (title, description, priority, assignee,
+             project_id, due_date, now, now)
+        )
+        self.db.commit()
+        return self.get_by_id(cursor.lastrowid)
+
+    def get_by_id(self, task_id: int) -> Optional[dict]:
+        return self.db.fetchone("SELECT * FROM tasks WHERE id = ?", (task_id,))
+
+    def get_all(self, project_id: int = None) -> List[dict]:
+        if project_id:
+            return self.db.fetchall(
+                "SELECT * FROM tasks WHERE project_id = ? ORDER BY created_at DESC",
+                (project_id,)
+            )
+        return self.db.fetchall("SELECT * FROM tasks ORDER BY created_at DESC")
+
+    def update_status(self, task_id: int, status: str) -> Optional[dict]:
+        self.db.execute(
+            "UPDATE tasks SET status = ?, updated_at = ? WHERE id = ?",
+            (status, datetime.utcnow().isoformat(), task_id)
+        )
+        self.db.commit()
+        return self.get_by_id(task_id)
+
+    def update_priority(self, task_id: int, priority: str) -> Optional[dict]:
+        self.db.execute(
+            "UPDATE tasks SET priority = ?, updated_at = ? WHERE id = ?",
+            (priority, datetime.utcnow().isoformat(), task_id)
+        )
+        self.db.commit()
+        return self.get_by_id(task_id)
+
+    def assign(self, task_id: int, assignee: str) -> Optional[dict]:
+        self.db.execute(
+            "UPDATE tasks SET assignee = ?, updated_at = ? WHERE id = ?",
+            (assignee, datetime.utcnow().isoformat(), task_id)
+        )
+        self.db.commit()
+        return self.get_by_id(task_id)
+
+    def delete(self, task_id: int) -> bool:
+        self.db.execute("DELETE FROM tasks WHERE id = ?", (task_id,))
+        self.db.commit()
+        return True
+
+    def search(self, query: str) -> List[dict]:
+        like = f"%{query}%"
+        return self.db.fetchall(
+            "SELECT * FROM tasks WHERE title LIKE ? OR description LIKE ?",
+            (like, like)
+        )
+
+    def get_by_status(self, status: str) -> List[dict]:
+        return self.db.fetchall(
+            "SELECT * FROM tasks WHERE status = ? ORDER BY priority DESC",
+            (status,)
+        )
+
+    def get_by_assignee(self, assignee: str) -> List[dict]:
+        return self.db.fetchall(
+            "SELECT * FROM tasks WHERE assignee = ? ORDER BY created_at DESC",
+            (assignee,)
+        )
+
+    def get_overdue(self) -> List[dict]:
+        now = datetime.utcnow().isoformat()
+        return self.db.fetchall(
+            "SELECT * FROM tasks WHERE due_date < ? AND status != 'done'",
+            (now,)
+        )

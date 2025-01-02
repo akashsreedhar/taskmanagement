@@ -1,0 +1,56 @@
+"""Task model — core data structure for the task management system."""
+
+from datetime import datetime
+from enum import Enum
+from typing import Optional, List
+
+
+class Priority(Enum):
+    LOW    = "low"
+    MEDIUM = "medium"
+    HIGH   = "high"
+    URGENT = "urgent"
+
+
+class Status(Enum):
+    TODO        = "todo"
+    IN_PROGRESS = "in_progress"
+    REVIEW      = "review"
+    DONE        = "done"
+    CANCELLED   = "cancelled"
+
+
+class Task:
+    def __init__(self, title: str, description: str = "",
+                 priority: Priority = Priority.MEDIUM,
+                 assignee: str = "", tags: List[str] = None):
+        self.id          = None
+        self.title       = title
+        self.description = description
+        self.priority    = priority
+        self.status      = Status.TODO
+        self.assignee    = assignee
+        self.tags        = tags or []
+        self.created_at  = datetime.utcnow()
+        self.updated_at  = datetime.utcnow()
+        self.due_date: Optional[datetime] = None
+        self.subtasks: List["Task"] = []
+        self.comments: List[dict]   = []
+        self.attachments: List[str] = []
+
+    def to_dict(self) -> dict:
+        return {
+            "id":          self.id,
+            "title":       self.title,
+            "description": self.description,
+            "priority":    self.priority.value,
+            "status":      self.status.value,
+            "assignee":    self.assignee,
+            "tags":        self.tags,
+            "created_at":  self.created_at.isoformat(),
+            "updated_at":  self.updated_at.isoformat(),
+            "due_date":    self.due_date.isoformat() if self.due_date else None,
+        }
+
+    def __repr__(self):
+        return f"Task(id={self.id}, title={self.title!r}, status={self.status.value})"

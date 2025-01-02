@@ -1,0 +1,48 @@
+"""Project model — groups tasks into organized workspaces."""
+
+from datetime import datetime
+from typing import List, Optional
+
+
+class Project:
+    def __init__(self, name: str, description: str = "", owner: str = ""):
+        self.id          = None
+        self.name        = name
+        self.description = description
+        self.owner       = owner
+        self.members: List[str]  = []
+        self.task_ids: List[int] = []
+        self.is_archived = False
+        self.created_at  = datetime.utcnow()
+        self.updated_at  = datetime.utcnow()
+        self.deadline: Optional[datetime] = None
+        self.color       = "#4A90D9"
+        self.tags: List[str] = []
+
+    def add_member(self, username: str) -> bool:
+        if username not in self.members:
+            self.members.append(username)
+            return True
+        return False
+
+    def remove_member(self, username: str) -> bool:
+        if username in self.members:
+            self.members.remove(username)
+            return True
+        return False
+
+    def to_dict(self) -> dict:
+        return {
+            "id":          self.id,
+            "name":        self.name,
+            "description": self.description,
+            "owner":       self.owner,
+            "members":     self.members,
+            "is_archived": self.is_archived,
+            "created_at":  self.created_at.isoformat(),
+            "color":       self.color,
+            "tags":        self.tags,
+        }
+
+    def __repr__(self):
+        return f"Project(name={self.name!r}, members={len(self.members)})"

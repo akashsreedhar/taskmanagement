@@ -1,0 +1,72 @@
+"""Report generation for task analytics and summaries."""
+
+from datetime import datetime
+from typing import List
+from src.core.database import Database
+
+
+class ReportGenerator:
+    def __init__(self, db: Database):
+        self.db = db
+
+    def task_summary(self, project_id: int = None) -> dict:
+        where = "WHERE project_id = ?" if project_id else ""
+        params = (project_id,) if project_id else ()
+        rows = self.db.fetchall(
+            f"SELECT status, COUNT(*) as count FROM tasks {where} GROUP BY status",
+            params
+        )
+        return {r["status"]: r["count"] for r in rows}
+
+    def priority_breakdown(self, project_id: int = None) -> dict:
+        where = "WHERE project_id = ?" if project_id else ""
+        params = (project_id,) if project_id else ()
+        rows = self.db.fetchall(
+            f"SELECT priority, COUNT(*) as count FROM tasks {where} GROUP BY priority",
+            params
+        )
+        return {r["priority"]: r["count"] for r in rows}
+
+    def assignee_workload(self) -> List[dict]:
+        return self.db.fetchall(
+            """SELECT assignee, COUNT(*) as total,
+               SUM(CASE WHEN status = 'done' THEN 1 ELSE 0 END) as completed
+               FROM tasks WHERE assignee != '' GROUP BY assignee ORDER BY total DESC"""
+        )
+
+    def overdue_report(self) -> List[dict]:
+        now = datetime.utcnow().isoformat()
+        return self.db.fetchall(
+            "SELECT * FROM tasks WHERE due_date < ? AND status NOT IN ('done', 'cancelled')",
+            (now,)
+        )
+
+    def completion_rate(self, project_id: int = None) -> float:
+        summary = self.task_summary(project_id)
+        total = sum(summary.values())
+        if total == 0:
+            return 0.0
+        done = summary.get("done", 0)
+        return round(done / total * 100, 1)
+
+    def weekly_created(self) -> List[dict]:
+        return self.db.fetchall(
+            """SELECT date(created_at) as day, COUNT(*) as count
+               FROM tasks
+               WHERE created_at >= date('now', '-7 days')
+               GROUP BY day ORDER BY day"""
+        )
+
+    def project_health(self) -> List[dict]:
+        projects = self.db.fetchall("SELECT id, name FROM projects WHERE is_archived = 0")
+        result = []
+        for p in projects:
+            summary = self.task_summary(p["id"])
+            total = sum(summary.values())
+            result.append({
+                "project":         p["name"],
+                "total_tasks":     total,
+                "completion_rate": self.completion_rate(p["id"]),
+                "status_breakdown": summary,
+            })
+        return result

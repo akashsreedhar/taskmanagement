@@ -1,0 +1,59 @@
+"""General utility helpers."""
+
+from datetime import datetime, timedelta
+from typing import List, Any
+
+
+def paginate(items: list, page: int = 1, per_page: int = 20) -> dict:
+    total = len(items)
+    start = (page - 1) * per_page
+    end   = start + per_page
+    return {
+        "items":      items[start:end],
+        "total":      total,
+        "page":       page,
+        "per_page":   per_page,
+        "total_pages": max(1, (total + per_page - 1) // per_page),
+    }
+
+
+def days_until(date: datetime) -> int:
+    return (date - datetime.utcnow()).days
+
+
+def is_overdue(due_date: datetime) -> bool:
+    return due_date < datetime.utcnow()
+
+
+def format_duration(seconds: int) -> str:
+    if seconds < 60:
+        return f"{seconds}s"
+    if seconds < 3600:
+        return f"{seconds // 60}m"
+    return f"{seconds // 3600}h {(seconds % 3600) // 60}m"
+
+
+def group_by(items: List[dict], key: str) -> dict:
+    result = {}
+    for item in items:
+        k = item.get(key, "unknown")
+        result.setdefault(k, []).append(item)
+    return result
+
+
+def flatten(nested: list) -> list:
+    result = []
+    for item in nested:
+        if isinstance(item, list):
+            result.extend(flatten(item))
+        else:
+            result.append(item)
+    return result
+
+
+def truncate(text: str, max_len: int = 100, suffix: str = "...") -> str:
+    return text if len(text) <= max_len else text[:max_len - len(suffix)] + suffix
+
+
+def now_iso() -> str:
+    return datetime.utcnow().isoformat()

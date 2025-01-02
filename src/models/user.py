@@ -1,0 +1,39 @@
+"""User model for task assignment and authentication."""
+
+from datetime import datetime
+from typing import List, Optional
+
+
+class Role:
+    ADMIN   = "admin"
+    MANAGER = "manager"
+    MEMBER  = "member"
+    VIEWER  = "viewer"
+
+
+class User:
+    def __init__(self, username: str, email: str, role: str = Role.MEMBER):
+        self.id         = None
+        self.username   = username
+        self.email      = email
+        self.role       = role
+        self.full_name  = ""
+        self.avatar_url = ""
+        self.is_active  = True
+        self.created_at = datetime.utcnow()
+        self.last_login: Optional[datetime] = None
+        self.teams: List[str] = []
+
+    def to_dict(self) -> dict:
+        return {
+            "id":         self.id,
+            "username":   self.username,
+            "email":      self.email,
+            "role":       self.role,
+            "full_name":  self.full_name,
+            "is_active":  self.is_active,
+            "created_at": self.created_at.isoformat(),
+        }
+
+    def __repr__(self):
+        return f"User(username={self.username!r}, role={self.role})"

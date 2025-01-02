@@ -1,0 +1,60 @@
+"""User service — user management and authentication logic."""
+
+import hashlib
+import secrets
+from datetime import datetime
+from typing import List, Optional
+from src.core.database import Database
+
+
+class UserService:
+    def __init__(self, db: Database):
+        self.db = db
+
+    def _hash_password(self, password: str, salt: str = None) -> tuple:
+        if not salt:
+            salt = secrets.token_hex(16)
+        hashed = hashlib.sha256(f"{salt}{password}".encode()).hexdigest()
+        return hashed, salt
+
+    def create(self, username: str, email: str,
+               password: str, role: str = "member") -> dict:
+        hashed, salt = self._hash_password(password)
+        now = datetime.utcnow().isoformat()
+        cursor = self.db.execute(
+            "INSERT INTO users (username, email, role, created_at) VALUES (?, ?, ?, ?)",
+            (username, email, role, now)
+        )
+        self.db.commit()
+        return self.get_by_id(cursor.lastrowid)
+
+    def get_by_id(self, user_id: int) -> Optional[dict]:
+        return self.db.fetchone("SELECT * FROM users WHERE id = ?", (user_id,))
+
+    def get_by_username(self, username: str) -> Optional[dict]:
+        return self.db.fetchone("SELECT * FROM users WHERE username = ?", (username,))
+
+    def get_by_email(self, email: str) -> Optional[dict]:
+        return self.db.fetchone("SELECT * FROM users WHERE email = ?", (email,))
+
+    def get_all(self, active_only: bool = True) -> List[dict]:
+        if active_only:
+            return self.db.fetchall("SELECT * FROM users WHERE is_active = 1")
+        return self.db.fetchall("SELECT * FROM users")
+
+    def update_role(self, user_id: int, role: str) -> Optional[dict]:
+        self.db.execute("UPDATE users SET role = ? WHERE id = ?", (role, user_id))
+        self.db.commit()
+        return self.get_by_id(user_id)
+
+    def deactivate(self, user_id: int) -> bool:
+        self.db.execute("UPDATE users SET is_active = 0 WHERE id = ?", (user_id,))
+        self.db.commit()
+        return True
+
+    def search(self, query: str) -> List[dict]:
+        like = f"%{query}%"
+        return self.db.fetchall(
+            "SELECT * FROM users WHERE username LIKE ? OR email LIKE ? OR full_name LIKE ?",
+            (like, like, like)
+        )

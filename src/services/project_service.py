@@ -1,0 +1,57 @@
+"""Project service — business logic for project management."""
+
+from datetime import datetime
+from typing import List, Optional
+from src.core.database import Database
+
+
+class ProjectService:
+    def __init__(self, db: Database):
+        self.db = db
+
+    def create(self, name: str, description: str = "",
+               owner: str = "", color: str = "#4A90D9") -> dict:
+        now = datetime.utcnow().isoformat()
+        cursor = self.db.execute(
+            "INSERT INTO projects (name, description, owner, color, created_at) VALUES (?, ?, ?, ?, ?)",
+            (name, description, owner, color, now)
+        )
+        self.db.commit()
+        return self.get_by_id(cursor.lastrowid)
+
+    def get_by_id(self, project_id: int) -> Optional[dict]:
+        return self.db.fetchone("SELECT * FROM projects WHERE id = ?", (project_id,))
+
+    def get_all(self, include_archived: bool = False) -> List[dict]:
+        if include_archived:
+            return self.db.fetchall("SELECT * FROM projects ORDER BY created_at DESC")
+        return self.db.fetchall(
+            "SELECT * FROM projects WHERE is_archived = 0 ORDER BY created_at DESC"
+        )
+
+    def archive(self, project_id: int) -> Optional[dict]:
+        self.db.execute(
+            "UPDATE projects SET is_archived = 1 WHERE id = ?", (project_id,)
+        )
+        self.db.commit()
+        return self.get_by_id(project_id)
+
+    def delete(self, project_id: int) -> bool:
+        self.db.execute("DELETE FROM tasks WHERE project_id = ?", (project_id,))
+        self.db.execute("DELETE FROM projects WHERE id = ?", (project_id,))
+        self.db.commit()
+        return True
+
+    def get_task_count(self, project_id: int) -> dict:
+        rows = self.db.fetchall(
+            "SELECT status, COUNT(*) as count FROM tasks WHERE project_id = ? GROUP BY status",
+            (project_id,)
+        )
+        return {r["status"]: r["count"] for r in rows}
+
+    def search(self, query: str) -> List[dict]:
+        like = f"%{query}%"
+        return self.db.fetchall(
+            "SELECT * FROM projects WHERE name LIKE ? OR description LIKE ?",
+            (like, like)
+        )
