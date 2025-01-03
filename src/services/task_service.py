@@ -7974,3 +7974,8 @@ class TaskService:
                 "UPDATE tasks SET status=?, updated_at=? WHERE id=?", (status, now, tid))
         self.db.commit()
         return len(task_ids)
+
+    def get_high_priority(self) -> list:
+        """Return all high or urgent tasks not yet done."""
+        return self.db.fetchall(
+            "SELECT * FROM tasks WHERE priority IN ('high','urgent') AND status!='done' ORDER BY priority")
