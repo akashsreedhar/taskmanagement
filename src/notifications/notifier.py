@@ -67,3 +67,7 @@ class Notifier:
             self._queue = [n for n in self._queue if n.recipient != recipient]
         else:
             self._queue.clear()
+
+    def get_all(self, recipient: str) -> list:
+        """Return all notifications for a recipient."""
+        return [n.to_dict() for n in self._queue if n.recipient == recipient]
