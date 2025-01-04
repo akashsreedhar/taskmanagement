@@ -55,3 +55,12 @@ class AuthManager:
         for t in expired:
             del self._sessions[t]
         return len(expired)
+
+    def extend_session(self, token: str, hours: int = 24) -> bool:
+        """Extend the expiry of an active session."""
+        from datetime import timedelta
+        session = self._sessions.get(token)
+        if not session:
+            return False
+        session["expires_at"] += timedelta(hours=hours)
+        return True
