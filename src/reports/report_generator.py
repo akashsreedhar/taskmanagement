@@ -70,3 +70,11 @@ class ReportGenerator:
                 "status_breakdown": summary,
             })
         return result
+
+    def top_contributors(self, limit: int = 10) -> list:
+        """Return users who completed the most tasks."""
+        return self.db.fetchall(
+            """SELECT assignee, COUNT(*) as completed FROM tasks
+               WHERE status='done' AND assignee!=''
+               GROUP BY assignee ORDER BY completed DESC LIMIT ?""",
+            (limit,))
