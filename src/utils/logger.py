@@ -1,0 +1,50 @@
+"""Structured logger for the application."""
+
+import json
+from datetime import datetime
+from pathlib import Path
+
+
+class Logger:
+    LEVELS = {"DEBUG": 0, "INFO": 1, "WARNING": 2, "ERROR": 3, "CRITICAL": 4}
+
+    def __init__(self, name: str, level: str = "INFO", log_file: str = None):
+        self.name     = name
+        self.level    = level
+        self.log_file = Path(log_file) if log_file else None
+        self._entries = []
+
+    def _log(self, level: str, message: str, **kwargs) -> None:
+        if self.LEVELS.get(level, 0) < self.LEVELS.get(self.level, 1):
+            return
+        entry = {
+            "ts":    datetime.utcnow().isoformat(),
+            "level": level,
+            "name":  self.name,
+            "msg":   message,
+            **kwargs,
+        }
+        self._entries.append(entry)
+        line = json.dumps(entry)
+        if self.log_file:
+            with open(self.log_file, "a") as f:
+                f.write(line + "\n")
+
+    def debug(self, msg: str, **kw)    -> None: self._log("DEBUG",    msg, **kw)
+    def info(self, msg: str, **kw)     -> None: self._log("INFO",     msg, **kw)
+    def warning(self, msg: str, **kw)  -> None: self._log("WARNING",  msg, **kw)
+    def error(self, msg: str, **kw)    -> None: self._log("ERROR",    msg, **kw)
+    def critical(self, msg: str, **kw) -> None: self._log("CRITICAL", msg, **kw)
+
+    def get_entries(self, level: str = None, limit: int = 100) -> list:
+        entries = self._entries
+        if level:
+            entries = [e for e in entries if e["level"] == level]
+        return entries[-limit:]
+
+    def clear(self) -> None:
+        self._entries.clear()
+
+    def error_count(self) -> int:
+        return sum(1 for e in self._entries
+                   if self.LEVELS.get(e["level"], 0) >= self.LEVELS["ERROR"])
