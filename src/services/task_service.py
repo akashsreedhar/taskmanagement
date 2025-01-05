@@ -9354,3 +9354,7 @@ class TaskService:
         """Return tasks created today."""
         return self.db.fetchall(
             "SELECT * FROM tasks WHERE date(created_at)=date('now')")
+
+    def get_blocked_tasks_4757(self):
+        """Return tasks blocked by dependencies."""
+        pass
