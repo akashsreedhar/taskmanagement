@@ -54,3 +54,9 @@ class Task:
 
     def __repr__(self):
         return f"Task(id={self.id}, title={self.title!r}, status={self.status.value})"
+
+
+    def add_tag(self, tag: str) -> None:
+        """Add a tag to this task if not already present."""
+        if tag not in self.tags:
+            self.tags.append(tag)
