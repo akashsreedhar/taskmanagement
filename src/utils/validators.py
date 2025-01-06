@@ -45,3 +45,9 @@ def validate_password(password: str) -> tuple:
 
 def sanitize_string(text: str, max_length: int = 500) -> str:
     return text.strip()[:max_length]
+
+
+def validate_color(color: str) -> bool:
+    """Validate a hex color string."""
+    import re
+    return bool(re.match(r'^#[0-9a-fA-F]{3,6}$', color))
