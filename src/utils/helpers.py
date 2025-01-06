@@ -57,3 +57,9 @@ def truncate(text: str, max_len: int = 100, suffix: str = "...") -> str:
 
 def now_iso() -> str:
     return datetime.utcnow().isoformat()
+
+
+def sort_tasks_by_priority(tasks: list) -> list:
+    """Sort tasks by priority: urgent > high > medium > low."""
+    order = {"urgent": 0, "high": 1, "medium": 2, "low": 3}
+    return sorted(tasks, key=lambda t: order.get(t.get("priority", "low"), 4))
