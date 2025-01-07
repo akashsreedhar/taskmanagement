@@ -37,3 +37,14 @@ class User:
 
     def __repr__(self):
         return f"User(username={self.username!r}, role={self.role})"
+
+
+    def has_permission(self, action: str) -> bool:
+        """Check if user role permits an action."""
+        permissions = {
+            "admin":   ["read", "write", "delete", "manage"],
+            "manager": ["read", "write", "manage"],
+            "member":  ["read", "write"],
+            "viewer":  ["read"],
+        }
+        return action in permissions.get(self.role, [])
