@@ -46,3 +46,8 @@ class Project:
 
     def __repr__(self):
         return f"Project(name={self.name!r}, members={len(self.members)})"
+
+
+    def task_count(self) -> int:
+        """Return number of tracked task IDs in this project."""
+        return len(self.task_ids)
