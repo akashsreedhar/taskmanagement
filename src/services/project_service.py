@@ -4520,3 +4520,8 @@ class ProjectService:
         if total == 0:
             return 0.0
         return round(counts.get("done", 0) / total * 100, 1)
+
+    def count_total(self) -> int:
+        """Return total number of active projects."""
+        row = self.db.fetchone("SELECT COUNT(*) as n FROM projects WHERE is_archived=0")
+        return row["n"] if row else 0
