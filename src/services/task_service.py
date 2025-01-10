@@ -9382,3 +9382,7 @@ class TaskService:
     def mark_cancelled_9809(self):
         """Cancel a task by ID."""
         pass
+
+    def get_by_project_and_status_1654(self):
+        """Filter tasks by both project and status."""
+        pass
