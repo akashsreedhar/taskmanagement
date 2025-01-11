@@ -3288,3 +3288,7 @@ class UserService:
             self.db.execute("UPDATE users SET is_active=0 WHERE id=?", (uid,))
         self.db.commit()
         return len(user_ids)
+
+    def get_admins(self) -> list:
+        """Return all admin users."""
+        return self.db.fetchall("SELECT * FROM users WHERE role='admin' AND is_active=1")
