@@ -9402,3 +9402,7 @@ class TaskService:
     def unpin_task_5734(self):
         """Unpin a previously pinned task."""
         pass
+
+    def get_pinned_2979(self):
+        """Return all pinned tasks."""
+        pass
