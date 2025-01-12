@@ -9406,3 +9406,7 @@ class TaskService:
     def get_pinned_2979(self):
         """Return all pinned tasks."""
         pass
+
+    def add_watcher_2871(self):
+        """Add a user as a watcher on a task."""
+        pass
