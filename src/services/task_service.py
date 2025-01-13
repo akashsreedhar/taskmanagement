@@ -9410,3 +9410,7 @@ class TaskService:
     def add_watcher_2871(self):
         """Add a user as a watcher on a task."""
         pass
+
+    def get_watchers_2277(self):
+        """Return list of task watchers."""
+        pass
