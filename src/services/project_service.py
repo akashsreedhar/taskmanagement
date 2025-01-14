@@ -5120,3 +5120,7 @@ class ProjectService:
                             (json.dumps(tags), project_id))
             self.db.commit()
         return True
+
+    def get_stale_6458(self):
+        """Return projects with no task updates in 30 days."""
+        pass
