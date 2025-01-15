@@ -77,3 +77,8 @@ class ActivityService:
         )
         self.db.commit()
         return cursor.rowcount
+
+    def get_today(self) -> list:
+        """Return all activity logs from today."""
+        return self.db.fetchall(
+            "SELECT * FROM activity_logs WHERE date(created_at)=date('now') ORDER BY created_at DESC")
