@@ -68,3 +68,10 @@ class SearchEngine:
         )
         import json
         return [json.loads(r["details"]).get("query", "") for r in rows if r["details"]]
+
+    def search_comments(self, query: str) -> list:
+        """Search task comments by content."""
+        like = f"%{query}%"
+        return self.db.fetchall(
+            "SELECT * FROM comments WHERE content LIKE ? ORDER BY created_at DESC",
+            (like,))
