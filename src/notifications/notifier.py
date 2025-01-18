@@ -1777,3 +1777,7 @@ class Notifier:
                 n.read = True
                 count += 1
         return count
+
+    def get_by_event(self, event: str) -> list:
+        """Return all notifications for a specific event type."""
+        return [n.to_dict() for n in self._queue if n.event == event]
