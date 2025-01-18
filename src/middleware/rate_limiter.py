@@ -39,3 +39,11 @@ class RateLimiter:
 
     def reset_all(self) -> None:
         self._buckets.clear()
+
+    def get_stats(self) -> dict:
+        """Return rate limiter statistics across all keys."""
+        return {
+            "total_keys":  len(self._buckets),
+            "max_requests": self.max_requests,
+            "window":       self.window_seconds,
+        }
