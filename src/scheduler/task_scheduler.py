@@ -85,3 +85,13 @@ class TaskScheduler:
 
     def due_jobs(self) -> List[str]:
         return [name for name, job in self._jobs.items() if job.is_due()]
+
+    def register_overdue_checker(self, task_service, notifier) -> None:
+        """Register a job to check and notify about overdue tasks."""
+        def check():
+            overdue = task_service.get_overdue()
+            for task in overdue:
+                if task.get("assignee"):
+                    notifier.emit("task_overdue", task["assignee"],
+                                  f"Task overdue: {task['title']}", task)
+        self.register("overdue_check", check, interval_seconds=3600)
