@@ -62,3 +62,10 @@ class EventBus:
 
     def clear_history(self) -> None:
         self._history.clear()
+
+    def once(self, event_name: str, handler) -> None:
+        """Subscribe to an event for one-time execution only."""
+        def wrapper(event):
+            handler(event)
+            self.unsubscribe(event_name, wrapper)
+        self.subscribe(event_name, wrapper)
