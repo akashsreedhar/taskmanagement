@@ -2907,3 +2907,12 @@ def merge_dicts(*dicts) -> dict:
     for d in dicts:
         result.update(d)
     return result
+
+
+def build_kanban_board(tasks: list) -> dict:
+    """Group tasks by status for kanban display."""
+    board = {"todo": [], "in_progress": [], "review": [], "done": [], "cancelled": []}
+    for task in tasks:
+        status = task.get("status", "todo")
+        board.setdefault(status, []).append(task)
+    return board
