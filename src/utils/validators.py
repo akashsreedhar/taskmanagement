@@ -1565,3 +1565,8 @@ def validate_role(role: str) -> bool:
 def validate_url(url: str) -> bool:
     """Validate a URL string."""
     return url.startswith(("http://", "https://"))
+
+
+def validate_project_name(name: str) -> bool:
+    """Validate project name length and characters."""
+    return bool(name and 2 <= len(name.strip()) <= 100)
