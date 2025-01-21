@@ -2335,3 +2335,11 @@ class AuthManager:
     def is_valid(self, token: str) -> bool:
         """Return True if the token is valid and not expired."""
         return self.validate_token(token) is not None
+
+    def rotate_token(self, old_token: str) -> str:
+        """Revoke old token and issue a new one with same user info."""
+        session = self.validate_token(old_token)
+        if not session:
+            return ""
+        self.revoke_token(old_token)
+        return self.create_session(session["user_id"], session["username"])
