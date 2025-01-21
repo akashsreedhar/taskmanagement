@@ -1570,3 +1570,9 @@ def validate_url(url: str) -> bool:
 def validate_project_name(name: str) -> bool:
     """Validate project name length and characters."""
     return bool(name and 2 <= len(name.strip()) <= 100)
+
+
+def validate_tag(tag: str) -> bool:
+    """Validate a tag string — no spaces, 2-30 chars."""
+    import re
+    return bool(re.match(r'^[a-zA-Z0-9_-]{2,30}$', tag))
