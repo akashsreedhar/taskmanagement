@@ -48,3 +48,9 @@ class Logger:
     def error_count(self) -> int:
         return sum(1 for e in self._entries
                    if self.LEVELS.get(e["level"], 0) >= self.LEVELS["ERROR"])
+
+    def log_request(self, method: str, path: str, status: int,
+                    duration_ms: float, user: str = "") -> None:
+        """Log an HTTP-style request entry."""
+        self._log("INFO", f"{method} {path} {status} {duration_ms:.1f}ms",
+                  user=user, status=status, duration_ms=duration_ms)
