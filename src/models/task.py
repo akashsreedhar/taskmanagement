@@ -2809,3 +2809,9 @@ class Task:
         from datetime import datetime
         self.status = __import__("src.models.task", fromlist=["Status"]).Status.DONE
         self.updated_at = datetime.utcnow()
+
+
+    def priority_level(self) -> int:
+        """Return numeric priority (0=low, 3=urgent) for sorting."""
+        return {"low": 0, "medium": 1, "high": 2, "urgent": 3}.get(
+            self.priority.value, 1)
