@@ -2931,3 +2931,11 @@ class Database:
         """Run VACUUM to compact the database file."""
         self.execute("VACUUM")
         self.commit()
+
+
+    def execute_script(self, sql: str) -> None:
+        """Execute a multi-statement SQL script."""
+        if not self._conn:
+            self.connect()
+        self._conn.executescript(sql)
+        self.commit()
