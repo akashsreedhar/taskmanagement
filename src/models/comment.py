@@ -47,3 +47,8 @@ class Comment:
 
     def __repr__(self):
         return f"Comment(author={self.author!r}, task_id={self.task_id})"
+
+
+    def word_count(self) -> int:
+        """Return word count of comment content."""
+        return len(self.content.split())
