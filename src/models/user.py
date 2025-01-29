@@ -1557,3 +1557,12 @@ class User:
     def display_name(self) -> str:
         """Return full name if set, otherwise username."""
         return self.full_name if self.full_name else self.username
+
+
+    def initials(self) -> str:
+        """Return 1-2 character initials from full name or username."""
+        name = self.full_name or self.username
+        parts = name.split()
+        if len(parts) >= 2:
+            return (parts[0][0] + parts[-1][0]).upper()
+        return name[:2].upper()
