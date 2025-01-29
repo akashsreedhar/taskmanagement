@@ -44,3 +44,9 @@ class ActivityLog:
 
     def __repr__(self):
         return f"ActivityLog(actor={self.actor!r}, action={self.action!r})"
+
+
+    @classmethod
+    def project_created(cls, actor: str, project_id: int, name: str) -> "ActivityLog":
+        """Create a project creation activity log entry."""
+        return cls(actor, "project.created", "project", project_id, {"name": name})
