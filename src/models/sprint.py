@@ -54,3 +54,15 @@ class Sprint:
 
     def __repr__(self):
         return f"Sprint(name={self.name!r}, status={self.status})"
+
+
+    def days_elapsed(self) -> int:
+        """Return number of days since sprint started."""
+        if not self.start_date:
+            return 0
+        from datetime import datetime
+        try:
+            start = datetime.fromisoformat(self.start_date)
+            return (datetime.utcnow() - start).days
+        except Exception:
+            return 0
