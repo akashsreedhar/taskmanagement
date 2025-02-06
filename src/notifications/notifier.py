@@ -148,3 +148,12 @@ class Notifier:
         """Return count of unread notifications for a recipient."""
         return sum(1 for n in self._queue
                    if n.recipient == recipient and not n.read)
+
+    def mark_read(self, recipient: str, event: str) -> int:
+        """Mark all notifications of a specific event as read."""
+        count = 0
+        for n in self._queue:
+            if n.recipient == recipient and n.event == event and not n.read:
+                n.read = True
+                count += 1
+        return count
