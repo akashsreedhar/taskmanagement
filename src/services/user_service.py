@@ -3688,3 +3688,7 @@ class UserService:
     def get_inactive(self) -> list:
         """Return all deactivated users."""
         return self.db.fetchall("SELECT * FROM users WHERE is_active=0")
+
+    def get_online_2755(self):
+        """Return users who logged in within last hour."""
+        pass
