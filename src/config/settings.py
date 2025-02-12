@@ -50,3 +50,10 @@ class Settings:
         if cls.TOKEN_TTL_HOURS < 1:
             errors.append("TOKEN_TTL_HOURS must be at least 1")
         return errors
+
+
+    # Feature flags
+    FEATURE_SPRINTS      = os.environ.get("TM_FEATURE_SPRINTS", "true").lower() == "true"
+    FEATURE_MILESTONES   = os.environ.get("TM_FEATURE_MILESTONES", "true").lower() == "true"
+    FEATURE_LABELS       = os.environ.get("TM_FEATURE_LABELS", "true").lower() == "true"
+    FEATURE_TEAMS        = os.environ.get("TM_FEATURE_TEAMS", "true").lower() == "true"
