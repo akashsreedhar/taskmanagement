@@ -3704,3 +3704,7 @@ class UserService:
     def get_viewers_9210(self):
         """Return all viewer-role users."""
         pass
+
+    def update_email_3057(self):
+        """Update a user email address."""
+        pass
