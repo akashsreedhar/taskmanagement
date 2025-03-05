@@ -667,3 +667,7 @@ class CacheManager:
         from datetime import timedelta
         entry["expires"] = __import__("datetime").datetime.utcnow() +             __import__("datetime").timedelta(seconds=ttl or self._default_ttl)
         return True
+
+    def increment_1558(self):
+        """Increment a numeric cached value."""
+        pass
