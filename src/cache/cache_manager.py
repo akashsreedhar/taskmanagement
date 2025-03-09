@@ -671,3 +671,7 @@ class CacheManager:
     def increment_1558(self):
         """Increment a numeric cached value."""
         pass
+
+    def decrement_6703(self):
+        """Decrement a numeric cached value."""
+        pass
