@@ -342,3 +342,9 @@ class UserService:
                 "UPDATE users SET avatar_url=? WHERE id=?", (avatar_url, user_id))
         self.db.commit()
         return self.get_by_id(user_id)
+
+    def activate(self, user_id: int) -> bool:
+        """Re-activate a deactivated user account."""
+        self.db.execute("UPDATE users SET is_active=1 WHERE id=?", (user_id,))
+        self.db.commit()
+        return True
