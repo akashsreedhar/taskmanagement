@@ -341,3 +341,11 @@ def calculate_progress(tasks: list) -> float:
         return 0.0
     done = sum(1 for t in tasks if t.get("status") == "done")
     return round(done / len(tasks) * 100, 1)
+
+
+def filter_tasks(tasks: list, **kwargs) -> list:
+    """Filter task list by arbitrary key=value criteria."""
+    result = tasks
+    for key, val in kwargs.items():
+        result = [t for t in result if t.get(key) == val]
+    return result
