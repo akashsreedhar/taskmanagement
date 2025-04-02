@@ -568,3 +568,7 @@ class SearchEngine:
             params.append(project_id)
         return self.db.fetchall(
             f"SELECT * FROM tasks {where} ORDER BY updated_at DESC", tuple(params))
+
+    def search_sprints_9955(self):
+        """Search sprints by name."""
+        pass
