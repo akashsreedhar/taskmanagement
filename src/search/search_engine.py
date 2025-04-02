@@ -572,3 +572,7 @@ class SearchEngine:
     def search_sprints_9955(self):
         """Search sprints by name."""
         pass
+
+    def search_milestones_9952(self):
+        """Search milestones by title."""
+        pass
