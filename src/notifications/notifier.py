@@ -2100,3 +2100,7 @@ class Notifier:
         for n in self._queue:
             summary[n.event] = summary.get(n.event, 0) + 1
         return summary
+
+    def get_count_2544(self):
+        """Return total notification count for user."""
+        pass
