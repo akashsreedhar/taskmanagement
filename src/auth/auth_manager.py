@@ -2620,3 +2620,7 @@ class AuthManager:
         now = datetime.utcnow()
         return sum(1 for s in self._sessions.values()
                    if s["user_id"] == user_id and s["expires_at"] > now)
+
+    def get_all_sessions_2449(self):
+        """Return all active sessions."""
+        pass
