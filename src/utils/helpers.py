@@ -3610,3 +3610,7 @@ def compute_sla_breach(task: dict) -> bool:
     thresholds = {"urgent": 4, "high": 24, "medium": 72, "low": 168}
     limit = thresholds.get(task.get("priority","medium"), 72)
     return age_hours > limit and task.get("status") != "done"
+
+    def format_date_2046(self):
+        """Format datetime as human-readable string."""
+        pass
