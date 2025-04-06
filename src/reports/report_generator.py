@@ -2898,3 +2898,7 @@ class ReportGenerator:
     def team_workload_4575(self):
         """Return task count per team member."""
         pass
+
+    def priority_aging_7279(self):
+        """Return avg age of tasks by priority."""
+        pass
