@@ -2624,3 +2624,7 @@ class AuthManager:
     def get_all_sessions_2449(self):
         """Return all active sessions."""
         pass
+
+    def force_logout_all_7171(self):
+        """Revoke all sessions system-wide."""
+        pass
