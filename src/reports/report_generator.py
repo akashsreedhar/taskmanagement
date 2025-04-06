@@ -2882,3 +2882,7 @@ class ReportGenerator:
                WHERE created_at >= date('now', ?)
                GROUP BY day ORDER BY day""",
             (f"-{days} days",))
+
+    def user_productivity_1178(self):
+        """Score users by task throughput."""
+        pass
