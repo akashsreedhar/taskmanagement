@@ -1186,3 +1186,12 @@ class TaskService:
         rows = self.db.fetchall(
             "SELECT priority, COUNT(*) as n FROM tasks GROUP BY priority")
         return {r["priority"]: r["n"] for r in rows}
+
+    def update_due_date(self, task_id: int, due_date: str):
+        """Update the due date of a task."""
+        from datetime import datetime
+        self.db.execute(
+            "UPDATE tasks SET due_date=?, updated_at=? WHERE id=?",
+            (due_date, datetime.utcnow().isoformat(), task_id))
+        self.db.commit()
+        return self.get_by_id(task_id)
