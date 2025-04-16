@@ -561,3 +561,10 @@ class UserService:
         """Return user counts grouped by role."""
         rows = self.db.fetchall("SELECT role, COUNT(*) as n FROM users GROUP BY role")
         return {r["role"]: r["n"] for r in rows}
+
+    def bulk_deactivate(self, user_ids: list) -> int:
+        """Deactivate multiple users at once."""
+        for uid in user_ids:
+            self.db.execute("UPDATE users SET is_active=0 WHERE id=?", (uid,))
+        self.db.commit()
+        return len(user_ids)
