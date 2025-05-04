@@ -524,3 +524,11 @@ class Task:
         """Add a tag to this task if not already present."""
         if tag not in self.tags:
             self.tags.append(tag)
+
+
+    def remove_tag(self, tag: str) -> bool:
+        """Remove a tag from this task; returns False if not found."""
+        if tag in self.tags:
+            self.tags.remove(tag)
+            return True
+        return False
