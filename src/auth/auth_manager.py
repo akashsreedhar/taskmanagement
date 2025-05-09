@@ -463,3 +463,12 @@ class AuthManager:
     def is_valid(self, token: str) -> bool:
         """Return True if the token is valid and not expired."""
         return self.validate_token(token) is not None
+
+    def extend_session(self, token: str, hours: int = 24) -> bool:
+        """Extend the expiry of an active session."""
+        from datetime import timedelta
+        session = self._sessions.get(token)
+        if not session:
+            return False
+        session["expires_at"] += timedelta(hours=hours)
+        return True
