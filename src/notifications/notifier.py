@@ -377,3 +377,8 @@ class Notifier:
     def get_all(self, recipient: str) -> list:
         """Return all notifications for a recipient."""
         return [n.to_dict() for n in self._queue if n.recipient == recipient]
+
+    def count_unread(self, recipient: str) -> int:
+        """Return count of unread notifications for a recipient."""
+        return sum(1 for n in self._queue
+                   if n.recipient == recipient and not n.read)
