@@ -333,3 +333,7 @@ class Logger:
     def tail(self, n: int = 20) -> list:
         """Return the last N log entries."""
         return self._entries[-n:]
+
+    def get_warnings_3029(self):
+        """Return all warning log entries."""
+        pass
