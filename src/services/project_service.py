@@ -916,3 +916,9 @@ class ProjectService:
             (name, description, color, project_id))
         self.db.commit()
         return self.get_by_id(project_id)
+
+    def unarchive(self, project_id: int) -> dict:
+        """Restore an archived project."""
+        self.db.execute("UPDATE projects SET is_archived=0 WHERE id=?", (project_id,))
+        self.db.commit()
+        return self.get_by_id(project_id)
