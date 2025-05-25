@@ -948,3 +948,18 @@ class ProjectService:
         if total == 0:
             return 0.0
         return round(counts.get("done", 0) / total * 100, 1)
+
+    def update(self, project_id: int, name: str = None,
+               description: str = None, color: str = None) -> dict:
+        """Update project fields."""
+        proj = self.get_by_id(project_id)
+        if not proj:
+            return {}
+        name        = name        or proj["name"]
+        description = description or proj["description"]
+        color       = color       or proj["color"]
+        self.db.execute(
+            "UPDATE projects SET name=?, description=?, color=? WHERE id=?",
+            (name, description, color, project_id))
+        self.db.commit()
+        return self.get_by_id(project_id)
