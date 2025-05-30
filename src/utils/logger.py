@@ -337,3 +337,7 @@ class Logger:
     def get_warnings_3029(self):
         """Return all warning log entries."""
         pass
+
+    def log_audit_1554(self):
+        """Log an audit-trail event."""
+        pass
