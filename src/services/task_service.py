@@ -1761,3 +1761,9 @@ class TaskService:
         rows = self.db.fetchall(
             f"SELECT status, COUNT(*) as n FROM tasks {where} GROUP BY status", params)
         return {r["status"]: r["n"] for r in rows}
+
+    def count_by_priority(self) -> dict:
+        """Return task counts grouped by priority."""
+        rows = self.db.fetchall(
+            "SELECT priority, COUNT(*) as n FROM tasks GROUP BY priority")
+        return {r["priority"]: r["n"] for r in rows}
