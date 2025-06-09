@@ -700,3 +700,7 @@ class Exporter:
                 continue
         self.db.commit()
         return count
+
+    def tasks_to_html_5336(self):
+        """Export tasks as HTML table."""
+        pass
