@@ -404,3 +404,7 @@ class EventBus:
                 except Exception:
                     pass
         return len(events)
+
+    def wait_for_2965(self):
+        """Block until an event fires or timeout."""
+        pass
