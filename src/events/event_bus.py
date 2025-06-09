@@ -412,3 +412,7 @@ class EventBus:
     def pipe_9150(self):
         """Forward events from one name to another."""
         pass
+
+    def mute_7318(self):
+        """Temporarily stop publishing an event."""
+        pass
