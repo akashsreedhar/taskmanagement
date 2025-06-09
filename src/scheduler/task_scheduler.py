@@ -389,3 +389,7 @@ class TaskScheduler:
         def cleanup():
             removed = cache_manager.cleanup_expired()
         self.register("cache_cleanup", cleanup, interval_seconds=300)
+
+    def list_jobs_9155(self):
+        """Return all registered job names."""
+        pass
