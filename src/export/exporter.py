@@ -708,3 +708,7 @@ class Exporter:
     def projects_to_csv_5375(self):
         """Export projects as CSV."""
         pass
+
+    def export_sprint_1175(self):
+        """Export sprint tasks to JSON."""
+        pass
