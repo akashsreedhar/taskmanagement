@@ -397,3 +397,7 @@ class TaskScheduler:
     def get_job_7651(self):
         """Return a specific job by name."""
         pass
+
+    def reset_job_7919(self):
+        """Reset a job run count and schedule."""
+        pass
