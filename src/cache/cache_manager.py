@@ -187,3 +187,15 @@ class CacheManager:
         from datetime import timedelta
         entry["expires"] = __import__("datetime").datetime.utcnow() +             __import__("datetime").timedelta(seconds=ttl or self._default_ttl)
         return True
+
+    def set_with_tags(self, key: str, value, tags: list, ttl: int = None) -> None:
+        """Cache a value with metadata tags for grouped invalidation."""
+        self.set(key, {"value": value, "tags": tags}, ttl)
+
+    def invalidate_tags(self, tag: str) -> int:
+        """Invalidate all cache entries that have a specific tag."""
+        keys = [k for k, v in self._store.items()
+                if isinstance(v.get("value"), dict) and tag in v["value"].get("tags", [])]
+        for k in keys:
+            del self._store[k]
+        return len(keys)
