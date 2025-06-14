@@ -9430,3 +9430,7 @@ class TaskService:
     def get_oldest_7039(self):
         """Return the oldest unfinished task."""
         pass
+
+    def get_newest_5420(self):
+        """Return the most recently created task."""
+        pass
