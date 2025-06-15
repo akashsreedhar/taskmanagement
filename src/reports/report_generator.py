@@ -570,3 +570,9 @@ class ReportGenerator:
         if not rows:
             return 0.0
         return round(sum(r["days"] for r in rows) / len(rows), 1)
+
+    def tasks_by_month(self) -> list:
+        """Return task creation counts grouped by month."""
+        return self.db.fetchall(
+            """SELECT strftime('%Y-%m', created_at) as month, COUNT(*) as count
+               FROM tasks GROUP BY month ORDER BY month""")
