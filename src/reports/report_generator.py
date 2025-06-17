@@ -2402,3 +2402,10 @@ class ReportGenerator:
             "by_priority": {p: sum(1 for t in tasks if t["priority"]==p)
                             for p in ("urgent","high","medium","low")},
         }
+
+    def label_distribution(self) -> list:
+        """Return task count per label."""
+        return self.db.fetchall(
+            """SELECT l.name, l.color, COUNT(tl.task_id) as count
+               FROM labels l LEFT JOIN task_labels tl ON l.id=tl.label_id
+               GROUP BY l.id ORDER BY count DESC""")
