@@ -9438,3 +9438,7 @@ class TaskService:
     def mark_in_review_6507(self):
         """Move task to review status."""
         pass
+
+    def mark_cancelled_9809(self):
+        """Cancel a task by ID."""
+        pass
