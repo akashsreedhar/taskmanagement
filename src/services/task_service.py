@@ -9434,3 +9434,7 @@ class TaskService:
     def get_newest_5420(self):
         """Return the most recently created task."""
         pass
+
+    def mark_in_review_6507(self):
+        """Move task to review status."""
+        pass
