@@ -9446,3 +9446,7 @@ class TaskService:
     def get_by_project_and_status_1654(self):
         """Filter tasks by both project and status."""
         pass
+
+    def count_by_assignee_8302(self):
+        """Return task counts per assignee."""
+        pass
