@@ -741,3 +741,13 @@ class Database:
         """Run VACUUM to compact the database file."""
         self.execute("VACUUM")
         self.commit()
+
+
+    def backup(self, backup_path: str) -> bool:
+        """Backup the database to another file."""
+        import shutil
+        try:
+            shutil.copy2(str(self.db_path), backup_path)
+            return True
+        except Exception:
+            return False
