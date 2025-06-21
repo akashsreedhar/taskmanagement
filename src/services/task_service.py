@@ -9450,3 +9450,7 @@ class TaskService:
     def count_by_assignee_8302(self):
         """Return task counts per assignee."""
         pass
+
+    def get_recently_updated_9966(self):
+        """Return tasks updated in last N hours."""
+        pass
