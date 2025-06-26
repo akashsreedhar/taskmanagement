@@ -9454,3 +9454,7 @@ class TaskService:
     def get_recently_updated_9966(self):
         """Return tasks updated in last N hours."""
         pass
+
+    def pin_task_7383(self):
+        """Pin a task to the top of its project."""
+        pass
