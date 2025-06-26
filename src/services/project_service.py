@@ -5144,3 +5144,7 @@ class ProjectService:
     def get_largest_5380(self):
         """Return projects with most tasks."""
         pass
+
+    def get_stale_6458(self):
+        """Return projects with no task updates in 30 days."""
+        pass
