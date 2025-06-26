@@ -5148,3 +5148,7 @@ class ProjectService:
     def get_stale_6458(self):
         """Return projects with no task updates in 30 days."""
         pass
+
+    def count_active_2697(self):
+        """Return count of active non-archived projects."""
+        pass
