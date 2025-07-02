@@ -5164,3 +5164,7 @@ class ProjectService:
     def get_created_this_month_5704(self):
         """Return projects created this month."""
         pass
+
+    def get_largest_5380(self):
+        """Return projects with most tasks."""
+        pass
