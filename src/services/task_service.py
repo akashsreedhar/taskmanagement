@@ -2081,3 +2081,7 @@ class TaskService:
                 "UPDATE tasks SET status=?, updated_at=? WHERE id=?", (status, now, tid))
         self.db.commit()
         return len(task_ids)
+
+    def bulk_create(self, tasks: list) -> list:
+        """Create multiple tasks at once from a list of dicts."""
+        return [self.create(**t) for t in tasks]
