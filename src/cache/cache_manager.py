@@ -695,3 +695,7 @@ class CacheManager:
     def decrement_6703(self):
         """Decrement a numeric cached value."""
         pass
+
+    def get_ttl_3421(self):
+        """Return remaining TTL for a cache key."""
+        pass
