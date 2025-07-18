@@ -193,3 +193,10 @@ class SearchEngine:
             params.append(project_id)
         return self.db.fetchall(
             f"SELECT * FROM tasks {where} ORDER BY updated_at DESC", tuple(params))
+
+    def search_comments(self, query: str) -> list:
+        """Search task comments by content."""
+        like = f"%{query}%"
+        return self.db.fetchall(
+            "SELECT * FROM comments WHERE content LIKE ? ORDER BY created_at DESC",
+            (like,))
