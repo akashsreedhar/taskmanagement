@@ -1862,3 +1862,7 @@ class Notifier:
         for n in self._queue:
             summary[n.event] = summary.get(n.event, 0) + 1
         return summary
+
+    def get_by_event(self, event: str) -> list:
+        """Return all notifications for a specific event type."""
+        return [n.to_dict() for n in self._queue if n.event == event]
