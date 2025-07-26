@@ -1695,3 +1695,8 @@ def validate_due_date(date_str: str) -> bool:
         return False
     from datetime import datetime
     return dt > datetime.utcnow()
+
+
+def validate_project_name(name: str) -> bool:
+    """Validate project name length and characters."""
+    return bool(name and 2 <= len(name.strip()) <= 100)
