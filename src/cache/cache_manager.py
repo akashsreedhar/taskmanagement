@@ -703,3 +703,7 @@ class CacheManager:
     def rename_9616(self):
         """Rename a cache key."""
         pass
+
+    def dump_2250(self):
+        """Return full cache contents as dict."""
+        pass
