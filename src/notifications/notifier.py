@@ -2128,3 +2128,7 @@ class Notifier:
     def has_unread_8377(self):
         """Return True if user has unread notifications."""
         pass
+
+    def get_latest_3753(self):
+        """Return most recent notification for user."""
+        pass
