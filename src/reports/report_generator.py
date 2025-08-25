@@ -2902,3 +2902,7 @@ class ReportGenerator:
     def priority_aging_7279(self):
         """Return avg age of tasks by priority."""
         pass
+
+    def user_productivity_1178(self):
+        """Score users by task throughput."""
+        pass
