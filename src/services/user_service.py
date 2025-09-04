@@ -1112,3 +1112,15 @@ class UserService:
             self.db.execute("UPDATE users SET is_active=0 WHERE id=?", (uid,))
         self.db.commit()
         return len(user_ids)
+
+    def update_profile(self, user_id: int, full_name: str = None,
+                       avatar_url: str = None) -> dict:
+        """Update user profile information."""
+        if full_name:
+            self.db.execute(
+                "UPDATE users SET full_name=? WHERE id=?", (full_name, user_id))
+        if avatar_url:
+            self.db.execute(
+                "UPDATE users SET avatar_url=? WHERE id=?", (avatar_url, user_id))
+        self.db.commit()
+        return self.get_by_id(user_id)
