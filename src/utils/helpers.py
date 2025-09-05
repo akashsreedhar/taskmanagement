@@ -3145,3 +3145,9 @@ def task_summary_line(task: dict) -> str:
     priority_icons = {"urgent": "!!!", "high": "!!", "medium": "!", "low": " "}
     icon = priority_icons.get(task.get("priority","medium"), "")
     return f"{icon} [{task.get('status','?')}] {task.get('title','Untitled')} ({task.get('assignee','unassigned')})"
+
+
+def estimate_story_points(task: dict) -> int:
+    """Rough story point estimate based on priority."""
+    return {"urgent": 8, "high": 5, "medium": 3, "low": 1}.get(
+        task.get("priority","medium"), 3)
