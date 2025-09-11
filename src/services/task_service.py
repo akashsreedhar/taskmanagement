@@ -8457,3 +8457,8 @@ class TaskService:
         """Return tasks created today."""
         return self.db.fetchall(
             "SELECT * FROM tasks WHERE date(created_at)=date('now')")
+
+    def get_high_priority(self) -> list:
+        """Return all high or urgent tasks not yet done."""
+        return self.db.fetchall(
+            "SELECT * FROM tasks WHERE priority IN ('high','urgent') AND status!='done' ORDER BY priority")
