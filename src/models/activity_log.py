@@ -122,3 +122,9 @@ class ActivityLog:
     def project_created(cls, actor: str, project_id: int, name: str) -> "ActivityLog":
         """Create a project creation activity log entry."""
         return cls(actor, "project.created", "project", project_id, {"name": name})
+
+
+    @classmethod
+    def comment_added(cls, actor: str, task_id: int) -> "ActivityLog":
+        """Create a comment activity log entry."""
+        return cls(actor, "comment.added", "task", task_id)
