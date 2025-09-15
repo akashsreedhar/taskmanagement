@@ -4735,3 +4735,8 @@ class ProjectService:
         """Return total number of active projects."""
         row = self.db.fetchone("SELECT COUNT(*) as n FROM projects WHERE is_archived=0")
         return row["n"] if row else 0
+
+    def get_by_owner(self, owner: str) -> list:
+        """Return all projects owned by a user."""
+        return self.db.fetchall(
+            "SELECT * FROM projects WHERE owner=? AND is_archived=0", (owner,))
