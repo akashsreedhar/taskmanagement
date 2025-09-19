@@ -2914,3 +2914,7 @@ class ReportGenerator:
     def tasks_created_vs_done_5202(self):
         """Compare creation vs completion rates."""
         pass
+
+    def team_workload_4575(self):
+        """Return task count per team member."""
+        pass
