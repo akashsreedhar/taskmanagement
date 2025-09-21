@@ -1089,3 +1089,9 @@ class Database:
             "SELECT name FROM sqlite_master WHERE type='table' AND name=?",
             (table_name,))
         return row is not None
+
+
+    def row_count(self, table: str) -> int:
+        """Return total row count for a table."""
+        row = self.fetchone(f"SELECT COUNT(*) as n FROM {table}")
+        return row["n"] if row else 0
