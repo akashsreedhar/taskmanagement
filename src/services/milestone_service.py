@@ -191,3 +191,10 @@ class MilestoneService:
             "UPDATE milestones SET due_date=? WHERE id=?", (due_date, milestone_id))
         self.db.commit()
         return self.get_by_id(milestone_id)
+
+    def get_overdue(self) -> list:
+        """Return open milestones past their due date."""
+        from datetime import datetime
+        now = datetime.utcnow().isoformat()
+        return self.db.fetchall(
+            "SELECT * FROM milestones WHERE due_date<? AND is_closed=0", (now,))
