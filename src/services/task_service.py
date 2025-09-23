@@ -2947,3 +2947,14 @@ class TaskService:
         return self.db.fetchall(
             "SELECT * FROM tasks WHERE due_date BETWEEN ? AND ? AND status != 'done'",
             (now, future))
+
+    def add_comment(self, task_id: int, author: str, content: str) -> dict:
+        """Add a comment to a task."""
+        from datetime import datetime
+        now = datetime.utcnow().isoformat()
+        cursor = self.db.execute(
+            "INSERT INTO comments (task_id, author, content, created_at) VALUES (?,?,?,?)",
+            (task_id, author, content, now))
+        self.db.commit()
+        return {"id": cursor.lastrowid, "task_id": task_id,
+                "author": author, "content": content, "created_at": now}
