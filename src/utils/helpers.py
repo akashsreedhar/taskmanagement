@@ -3175,3 +3175,10 @@ def build_kanban_board(tasks: list) -> dict:
         status = task.get("status", "todo")
         board.setdefault(status, []).append(task)
     return board
+
+
+def task_summary_line(task: dict) -> str:
+    """Format a task as a single summary line."""
+    priority_icons = {"urgent": "!!!", "high": "!!", "medium": "!", "low": " "}
+    icon = priority_icons.get(task.get("priority","medium"), "")
+    return f"{icon} [{task.get('status','?')}] {task.get('title','Untitled')} ({task.get('assignee','unassigned')})"
