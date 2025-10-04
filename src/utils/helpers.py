@@ -3188,3 +3188,18 @@ def estimate_story_points(task: dict) -> int:
     """Rough story point estimate based on priority."""
     return {"urgent": 8, "high": 5, "medium": 3, "low": 1}.get(
         task.get("priority","medium"), 3)
+
+
+def compute_sla_breach(task: dict) -> bool:
+    """Return True if the task breached its SLA (priority-based thresholds)."""
+    from datetime import datetime
+    created = task.get("created_at","")
+    if not created:
+        return False
+    try:
+        age_hours = (datetime.utcnow() - datetime.fromisoformat(created)).total_seconds() / 3600
+    except Exception:
+        return False
+    thresholds = {"urgent": 4, "high": 24, "medium": 72, "low": 168}
+    limit = thresholds.get(task.get("priority","medium"), 72)
+    return age_hours > limit and task.get("status") != "done"
