@@ -3646,3 +3646,7 @@ def compute_sla_breach(task: dict) -> bool:
     def format_date_2046(self):
         """Format datetime as human-readable string."""
         pass
+
+    def relative_time_9785(self):
+        """Return relative time string like '2h ago'."""
+        pass
