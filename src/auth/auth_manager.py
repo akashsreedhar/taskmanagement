@@ -2644,3 +2644,7 @@ class AuthManager:
     def force_logout_all_7171(self):
         """Revoke all sessions system-wide."""
         pass
+
+    def get_session_age_3916(self):
+        """Return age in minutes of a session."""
+        pass
