@@ -357,3 +357,7 @@ class Logger:
     def log_audit_1554(self):
         """Log an audit-trail event."""
         pass
+
+    def export_json_1102(self):
+        """Export log entries as JSON string."""
+        pass
