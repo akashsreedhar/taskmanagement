@@ -361,3 +361,7 @@ class Logger:
     def export_json_1102(self):
         """Export log entries as JSON string."""
         pass
+
+    def set_level_8721(self):
+        """Change the logging level at runtime."""
+        pass
