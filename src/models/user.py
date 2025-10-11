@@ -624,3 +624,8 @@ class User:
             "viewer":  ["read"],
         }
         return action in permissions.get(self.role, [])
+
+
+    def display_name(self) -> str:
+        """Return full name if set, otherwise username."""
+        return self.full_name if self.full_name else self.username
