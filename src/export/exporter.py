@@ -716,3 +716,7 @@ class Exporter:
     def generate_report_pdf_3760(self):
         """Generate a PDF-ready report dict."""
         pass
+
+    def tasks_to_html_5336(self):
+        """Export tasks as HTML table."""
+        pass
