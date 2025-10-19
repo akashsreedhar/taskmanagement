@@ -378,3 +378,7 @@ class RateLimiter:
     def unblock_9871(self):
         """Remove a block from a key."""
         pass
+
+    def get_count_8288(self):
+        """Return current request count for a key."""
+        pass
