@@ -728,3 +728,7 @@ class Exporter:
     def export_sprint_1175(self):
         """Export sprint tasks to JSON."""
         pass
+
+    def generate_report_pdf_3760(self):
+        """Generate a PDF-ready report dict."""
+        pass
