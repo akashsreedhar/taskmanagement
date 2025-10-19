@@ -409,3 +409,7 @@ class TaskScheduler:
     def list_jobs_9155(self):
         """Return all registered job names."""
         pass
+
+    def get_job_7651(self):
+        """Return a specific job by name."""
+        pass
