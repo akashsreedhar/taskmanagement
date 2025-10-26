@@ -386,3 +386,7 @@ class RateLimiter:
     def set_limit_6622(self):
         """Change max requests limit at runtime."""
         pass
+
+    def block_6843(self):
+        """Permanently block a key."""
+        pass
