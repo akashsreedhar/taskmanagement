@@ -390,3 +390,7 @@ class RateLimiter:
     def block_6843(self):
         """Permanently block a key."""
         pass
+
+    def unblock_9871(self):
+        """Remove a block from a key."""
+        pass
