@@ -9486,3 +9486,7 @@ class TaskService:
     def count_open_8300(self):
         """Return count of non-done tasks."""
         pass
+
+    def get_oldest_7039(self):
+        """Return the oldest unfinished task."""
+        pass
