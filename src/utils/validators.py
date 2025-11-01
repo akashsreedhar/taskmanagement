@@ -680,3 +680,8 @@ def validate_color(color: str) -> bool:
 def validate_role(role: str) -> bool:
     """Validate a user role string."""
     return role in ("admin", "manager", "member", "viewer")
+
+
+def validate_url(url: str) -> bool:
+    """Validate a URL string."""
+    return url.startswith(("http://", "https://"))
