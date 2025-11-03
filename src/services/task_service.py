@@ -8590,3 +8590,8 @@ class TaskService:
         for r in rows:
             self.delete(r["id"])
         return len(rows)
+
+    def get_created_today(self) -> list:
+        """Return tasks created today."""
+        return self.db.fetchall(
+            "SELECT * FROM tasks WHERE date(created_at)=date('now')")
