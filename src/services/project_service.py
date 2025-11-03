@@ -4770,3 +4770,9 @@ class ProjectService:
         """Return all projects owned by a user."""
         return self.db.fetchall(
             "SELECT * FROM projects WHERE owner=? AND is_archived=0", (owner,))
+
+    def get_recent(self, limit: int = 5) -> list:
+        """Return most recently updated projects."""
+        return self.db.fetchall(
+            "SELECT * FROM projects WHERE is_archived=0 ORDER BY created_at DESC LIMIT ?",
+            (limit,))
