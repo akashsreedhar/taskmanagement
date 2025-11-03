@@ -234,3 +234,8 @@ class TeamService:
         self.db.execute("UPDATE teams SET owner=? WHERE id=?", (new_owner, team_id))
         self.db.commit()
         return self.get_by_id(team_id)
+
+    def get_team_count(self) -> int:
+        """Return total number of active teams."""
+        row = self.db.fetchone("SELECT COUNT(*) as n FROM teams WHERE is_active=1")
+        return row["n"] if row else 0
