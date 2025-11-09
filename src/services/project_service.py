@@ -5176,3 +5176,7 @@ class ProjectService:
     def count_active_2697(self):
         """Return count of active non-archived projects."""
         pass
+
+    def get_by_color_1020(self):
+        """Return projects matching a hex color."""
+        pass
