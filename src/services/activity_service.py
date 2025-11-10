@@ -165,3 +165,8 @@ class ActivityService:
         row = self.db.fetchone(
             "SELECT COUNT(*) as n FROM activity_logs WHERE action=?", (action,))
         return row["n"] if row else 0
+
+    def get_today(self) -> list:
+        """Return all activity logs from today."""
+        return self.db.fetchall(
+            "SELECT * FROM activity_logs WHERE date(created_at)=date('now') ORDER BY created_at DESC")
