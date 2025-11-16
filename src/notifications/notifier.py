@@ -1917,3 +1917,9 @@ class Notifier:
     def get_by_event(self, event: str) -> list:
         """Return all notifications for a specific event type."""
         return [n.to_dict() for n in self._queue if n.event == event]
+
+    def bulk_notify(self, recipients: list, event: str, message: str, data: dict = None) -> int:
+        """Send same notification to multiple recipients."""
+        for r in recipients:
+            self.emit(event, r, message, data)
+        return len(recipients)
