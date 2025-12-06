@@ -2144,3 +2144,14 @@ class ProjectService:
         self.db.execute("UPDATE projects SET is_archived=0 WHERE id=?", (project_id,))
         self.db.commit()
         return self.get_by_id(project_id)
+
+    def duplicate(self, project_id: int) -> dict:
+        """Create a copy of a project without its tasks."""
+        original = self.get_by_id(project_id)
+        if not original:
+            return {}
+        return self.create(
+            name=f"Copy of {original['name']}",
+            description=original["description"],
+            owner=original["owner"],
+            color=original["color"])
