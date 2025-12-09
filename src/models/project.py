@@ -2240,3 +2240,11 @@ class Project:
     def archive(self) -> None:
         """Mark this project as archived."""
         self.is_archived = True
+
+
+    def days_until_deadline(self) -> int:
+        """Return days until project deadline, or -1 if no deadline."""
+        if not self.deadline:
+            return -1
+        from datetime import datetime
+        return max(0, (self.deadline - datetime.utcnow()).days)
