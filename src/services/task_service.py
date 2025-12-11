@@ -8644,3 +8644,9 @@ class TaskService:
                 (assignee, now, tid))
         self.db.commit()
         return len(task_ids)
+
+    def get_by_priority(self, priority: str) -> list:
+        """Return all tasks with the given priority."""
+        return self.db.fetchall(
+            "SELECT * FROM tasks WHERE priority=? ORDER BY created_at DESC",
+            (priority,))
