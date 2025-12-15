@@ -612,3 +612,7 @@ class SearchEngine:
     def search_teams_5504(self):
         """Search teams by name."""
         pass
+
+    def count_results_9129(self):
+        """Return count of search results."""
+        pass
