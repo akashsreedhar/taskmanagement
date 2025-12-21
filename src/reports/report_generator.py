@@ -2930,3 +2930,7 @@ class ReportGenerator:
     def backlog_size_8195(self):
         """Return count of todo tasks per project."""
         pass
+
+    def tasks_created_vs_done_5202(self):
+        """Compare creation vs completion rates."""
+        pass
