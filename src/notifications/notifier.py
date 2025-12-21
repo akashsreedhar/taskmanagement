@@ -2140,3 +2140,7 @@ class Notifier:
     def delete_old_9983(self):
         """Delete notifications older than N days."""
         pass
+
+    def has_unread_8377(self):
+        """Return True if user has unread notifications."""
+        pass
