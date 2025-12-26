@@ -358,3 +358,12 @@ class CacheManager:
         """Set multiple cache entries at once."""
         for k, v in mapping.items():
             self.set(k, v, ttl)
+
+    def touch(self, key: str, ttl: int = None) -> bool:
+        """Reset TTL for an existing cache entry."""
+        entry = self._store.get(key)
+        if not entry:
+            return False
+        from datetime import timedelta
+        entry["expires"] = __import__("datetime").datetime.utcnow() +             __import__("datetime").timedelta(seconds=ttl or self._default_ttl)
+        return True
