@@ -348,3 +348,13 @@ class SprintService:
         from datetime import datetime
         end = datetime.fromisoformat(sprint["end_date"])
         return max(0, (end - datetime.utcnow()).days)
+
+    def get_velocity(self, project_id: int, last_n: int = 3) -> float:
+        """Calculate average velocity from last N completed sprints."""
+        sprints = self.db.fetchall(
+            "SELECT id FROM sprints WHERE project_id=? AND status='completed' ORDER BY created_at DESC LIMIT ?",
+            (project_id, last_n))
+        if not sprints:
+            return 0.0
+        totals = [len(self.get_tasks(s["id"])) for s in sprints]
+        return sum(totals) / len(totals)
