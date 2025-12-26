@@ -224,3 +224,9 @@ class LabelService:
                FROM labels l LEFT JOIN task_labels tl ON l.id=tl.label_id
                GROUP BY l.id ORDER BY usage DESC LIMIT ?""",
             (limit,))
+
+    def update_color(self, label_id: int, color: str) -> dict:
+        """Update a label's color."""
+        self.db.execute("UPDATE labels SET color=? WHERE id=?", (color, label_id))
+        self.db.commit()
+        return self.get_by_id(label_id)
