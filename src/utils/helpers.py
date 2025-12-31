@@ -3682,3 +3682,7 @@ def compute_sla_breach(task: dict) -> bool:
     def relative_time_9785(self):
         """Return relative time string like '2h ago'."""
         pass
+
+    def slugify_7449(self):
+        """Convert string to URL-safe slug."""
+        pass
