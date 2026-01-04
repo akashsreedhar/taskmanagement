@@ -1085,3 +1085,8 @@ class Project:
     def task_count(self) -> int:
         """Return number of tracked task IDs in this project."""
         return len(self.task_ids)
+
+
+    def is_member(self, username: str) -> bool:
+        """Return True if the username is a member of this project."""
+        return username in self.members or username == self.owner
