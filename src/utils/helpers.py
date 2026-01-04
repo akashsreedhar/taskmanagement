@@ -1489,3 +1489,11 @@ def filter_tasks(tasks: list, **kwargs) -> list:
     for key, val in kwargs.items():
         result = [t for t in result if t.get(key) == val]
     return result
+
+
+def merge_dicts(*dicts) -> dict:
+    """Merge multiple dicts, later values overwrite earlier ones."""
+    result = {}
+    for d in dicts:
+        result.update(d)
+    return result
