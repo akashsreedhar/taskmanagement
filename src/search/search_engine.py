@@ -300,3 +300,21 @@ class SearchEngine:
         return self.db.fetchall(
             "SELECT * FROM comments WHERE content LIKE ? ORDER BY created_at DESC",
             (like,))
+
+    def advanced_search(self, query: str, date_from: str = None,
+                        date_to: str = None, project_id: int = None) -> list:
+        """Advanced task search with date range and project filters."""
+        like = f"%{query}%"
+        where = "WHERE (title LIKE ? OR description LIKE ?)"
+        params = [like, like]
+        if date_from:
+            where += " AND created_at >= ?"
+            params.append(date_from)
+        if date_to:
+            where += " AND created_at <= ?"
+            params.append(date_to)
+        if project_id:
+            where += " AND project_id=?"
+            params.append(project_id)
+        return self.db.fetchall(
+            f"SELECT * FROM tasks {where} ORDER BY updated_at DESC", tuple(params))
