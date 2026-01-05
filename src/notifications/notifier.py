@@ -1940,3 +1940,10 @@ class Notifier:
         for r in recipients:
             self.emit(event, r, message, data)
         return len(recipients)
+
+    def notification_summary(self) -> dict:
+        """Return counts by event type."""
+        summary = {}
+        for n in self._queue:
+            summary[n.event] = summary.get(n.event, 0) + 1
+        return summary
