@@ -2552,3 +2552,18 @@ class ReportGenerator:
                WHERE created_at >= date('now', ?)
                GROUP BY day ORDER BY day""",
             (f"-{days} days",))
+
+    def sprint_report(self, sprint_id: int) -> dict:
+        """Return a detailed sprint performance report."""
+        tasks = self.db.fetchall(
+            """SELECT t.* FROM tasks t
+               JOIN sprint_tasks st ON t.id=st.task_id
+               WHERE st.sprint_id=?""", (sprint_id,))
+        total = len(tasks)
+        done  = sum(1 for t in tasks if t["status"]=="done")
+        return {
+            "total": total, "done": done,
+            "completion_rate": round(done/total*100,1) if total else 0,
+            "by_priority": {p: sum(1 for t in tasks if t["priority"]==p)
+                            for p in ("urgent","high","medium","low")},
+        }
