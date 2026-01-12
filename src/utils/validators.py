@@ -1816,3 +1816,12 @@ def validate_hex_color(color: str) -> bool:
     """Validate a hex color string with #."""
     import re
     return bool(re.match(r'^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$', color))
+
+
+def validate_due_date(date_str: str) -> bool:
+    """Return True if date_str is a valid future date."""
+    dt = validate_date(date_str)
+    if not dt:
+        return False
+    from datetime import datetime
+    return dt > datetime.utcnow()
