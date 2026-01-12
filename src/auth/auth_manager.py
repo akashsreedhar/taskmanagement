@@ -2470,3 +2470,11 @@ class AuthManager:
         now = datetime.utcnow()
         return sum(1 for s in self._sessions.values()
                    if s["user_id"] == user_id and s["expires_at"] > now)
+
+    def rotate_token(self, old_token: str) -> str:
+        """Revoke old token and issue a new one with same user info."""
+        session = self.validate_token(old_token)
+        if not session:
+            return ""
+        self.revoke_token(old_token)
+        return self.create_session(session["user_id"], session["username"])
