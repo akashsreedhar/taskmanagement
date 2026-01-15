@@ -3702,3 +3702,7 @@ def compute_sla_breach(task: dict) -> bool:
     def omit_2549(self):
         """Return dict without specified keys."""
         pass
+
+    def clamp_3828(self):
+        """Clamp a number within min/max bounds."""
+        pass
