@@ -189,3 +189,8 @@ class Logger:
         """Log an HTTP-style request entry."""
         self._log("INFO", f"{method} {path} {status} {duration_ms:.1f}ms",
                   user=user, status=status, duration_ms=duration_ms)
+
+    def log_error(self, error: Exception, context: dict = None) -> None:
+        """Log an exception with optional context dict."""
+        self.error(str(error), error_type=type(error).__name__,
+                   context=context or {})
