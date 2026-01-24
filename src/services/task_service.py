@@ -4303,3 +4303,12 @@ class TaskService:
             priority=original["priority"],
             assignee=original["assignee"],
             project_id=original.get("project_id"))
+
+    def move_to_project(self, task_id: int, project_id: int) -> dict:
+        """Move a task to a different project."""
+        from datetime import datetime
+        self.db.execute(
+            "UPDATE tasks SET project_id=?, updated_at=? WHERE id=?",
+            (project_id, datetime.utcnow().isoformat(), task_id))
+        self.db.commit()
+        return self.get_by_id(task_id)
