@@ -2531,3 +2531,10 @@ class ProjectService:
             description=original["description"],
             owner=original["owner"],
             color=original["color"])
+
+    def get_members(self, project_id: int) -> list:
+        """Return members associated with a project via tasks."""
+        rows = self.db.fetchall(
+            "SELECT DISTINCT assignee FROM tasks WHERE project_id=? AND assignee!=''",
+            (project_id,))
+        return [r["assignee"] for r in rows]
