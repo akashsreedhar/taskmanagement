@@ -1562,3 +1562,9 @@ class Task:
         from datetime import datetime
         self.status = __import__("src.models.task", fromlist=["Status"]).Status.DONE
         self.updated_at = datetime.utcnow()
+
+
+    def add_tag(self, tag: str) -> None:
+        """Add a tag to this task if not already present."""
+        if tag not in self.tags:
+            self.tags.append(tag)
