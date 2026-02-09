@@ -1882,3 +1882,8 @@ class UserService:
     def get_by_role(self, role: str) -> list:
         """Return all users with a specific role."""
         return self.db.fetchall("SELECT * FROM users WHERE role=?", (role,))
+
+    def count_by_role(self) -> dict:
+        """Return user counts grouped by role."""
+        rows = self.db.fetchall("SELECT role, COUNT(*) as n FROM users GROUP BY role")
+        return {r["role"]: r["n"] for r in rows}
