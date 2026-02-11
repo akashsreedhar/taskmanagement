@@ -8688,3 +8688,12 @@ class TaskService:
             (description, datetime.utcnow().isoformat(), task_id))
         self.db.commit()
         return self.get_by_id(task_id)
+
+    def update_title(self, task_id: int, title: str) -> dict:
+        """Update a task title."""
+        from datetime import datetime
+        self.db.execute(
+            "UPDATE tasks SET title=?, updated_at=? WHERE id=?",
+            (title, datetime.utcnow().isoformat(), task_id))
+        self.db.commit()
+        return self.get_by_id(task_id)
