@@ -736,3 +736,7 @@ class Exporter:
     def tasks_to_html_5336(self):
         """Export tasks as HTML table."""
         pass
+
+    def projects_to_csv_5375(self):
+        """Export projects as CSV."""
+        pass
