@@ -383,3 +383,8 @@ class CacheManager:
     def get_many(self, keys: list) -> dict:
         """Retrieve multiple cached values at once."""
         return {k: self.get(k) for k in keys}
+
+    def set_many(self, mapping: dict, ttl: int = None) -> None:
+        """Set multiple cache entries at once."""
+        for k, v in mapping.items():
+            self.set(k, v, ttl)
