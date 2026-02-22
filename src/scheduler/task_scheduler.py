@@ -245,3 +245,13 @@ class TaskScheduler:
         def cleanup():
             removed = cache_manager.cleanup_expired()
         self.register("cache_cleanup", cleanup, interval_seconds=300)
+
+    def register_overdue_checker(self, task_service, notifier) -> None:
+        """Register a job to check and notify about overdue tasks."""
+        def check():
+            overdue = task_service.get_overdue()
+            for task in overdue:
+                if task.get("assignee"):
+                    notifier.emit("task_overdue", task["assignee"],
+                                  f"Task overdue: {task['title']}", task)
+        self.register("overdue_check", check, interval_seconds=3600)
