@@ -1946,3 +1946,7 @@ class UserService:
         self.db.execute("UPDATE users SET is_active=1 WHERE id=?", (user_id,))
         self.db.commit()
         return True
+
+    def get_by_role(self, role: str) -> list:
+        """Return all users with a specific role."""
+        return self.db.fetchall("SELECT * FROM users WHERE role=?", (role,))
