@@ -448,3 +448,7 @@ class EventBus:
     def mute_7318(self):
         """Temporarily stop publishing an event."""
         pass
+
+    def unmute_3044(self):
+        """Re-enable a muted event."""
+        pass
