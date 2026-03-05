@@ -8766,3 +8766,8 @@ class TaskService:
             (title, datetime.utcnow().isoformat(), task_id))
         self.db.commit()
         return self.get_by_id(task_id)
+
+    def get_done_this_week(self) -> list:
+        """Return tasks completed within the last 7 days."""
+        return self.db.fetchall(
+            "SELECT * FROM tasks WHERE status='done' AND updated_at >= date('now','-7 days')")
