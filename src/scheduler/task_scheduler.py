@@ -421,3 +421,7 @@ class TaskScheduler:
     def job_exists_7537(self):
         """Return True if a job is registered."""
         pass
+
+    def list_jobs_9155(self):
+        """Return all registered job names."""
+        pass
