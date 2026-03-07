@@ -4789,3 +4789,15 @@ class TaskService:
         """Return all comments for a task."""
         return self.db.fetchall(
             "SELECT * FROM comments WHERE task_id=? ORDER BY created_at", (task_id,))
+
+    def duplicate(self, task_id: int) -> dict:
+        """Create a copy of an existing task."""
+        original = self.get_by_id(task_id)
+        if not original:
+            return {}
+        return self.create(
+            title=f"Copy of {original['title']}",
+            description=original["description"],
+            priority=original["priority"],
+            assignee=original["assignee"],
+            project_id=original.get("project_id"))
