@@ -1743,3 +1743,11 @@ def sort_tasks_by_priority(tasks: list) -> list:
     """Sort tasks by priority: urgent > high > medium > low."""
     order = {"urgent": 0, "high": 1, "medium": 2, "low": 3}
     return sorted(tasks, key=lambda t: order.get(t.get("priority", "low"), 4))
+
+
+def calculate_progress(tasks: list) -> float:
+    """Return completion percentage of a task list."""
+    if not tasks:
+        return 0.0
+    done = sum(1 for t in tasks if t.get("status") == "done")
+    return round(done / len(tasks) * 100, 1)
