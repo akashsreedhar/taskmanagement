@@ -267,3 +267,14 @@ class EventBus:
             handler(event)
             self.unsubscribe(event_name, wrapper)
         self.subscribe(event_name, wrapper)
+
+    def replay(self, event_name: str) -> int:
+        """Re-fire all historical events of a given type to current subscribers."""
+        events = [e for e in self._history if e.name == event_name]
+        for event in events:
+            for handler in self._subscribers.get(event_name, []):
+                try:
+                    handler(event)
+                except Exception:
+                    pass
+        return len(events)
