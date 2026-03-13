@@ -447,3 +447,25 @@ class Exporter:
             check = "x" if t["status"] == "done" else " "
             lines.append(f"- [{check}] **{t['title']}** `{t['priority']}` — {t['assignee'] or 'unassigned'}")
         return "\n".join(lines)
+
+    def import_from_csv(self, csv_str: str, project_id: int = None) -> int:
+        """Import tasks from a CSV string."""
+        import csv, io
+        from datetime import datetime
+        reader = csv.DictReader(io.StringIO(csv_str))
+        count  = 0
+        now    = datetime.utcnow().isoformat()
+        for row in reader:
+            try:
+                self.db.execute(
+                    """INSERT INTO tasks (title, description, priority, status,
+                       assignee, project_id, created_at, updated_at)
+                       VALUES (?,?,?,?,?,?,?,?)""",
+                    (row.get("title","Imported"), row.get("description",""),
+                     row.get("priority","medium"), row.get("status","todo"),
+                     row.get("assignee",""), project_id, now, now))
+                count += 1
+            except Exception:
+                continue
+        self.db.commit()
+        return count
