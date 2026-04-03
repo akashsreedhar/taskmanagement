@@ -1344,3 +1344,8 @@ class Project:
             except ValueError:
                 continue
         return False
+
+
+    def task_count(self) -> int:
+        """Return number of tracked task IDs in this project."""
+        return len(self.task_ids)
