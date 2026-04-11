@@ -433,3 +433,7 @@ class TaskScheduler:
     def reset_job_7919(self):
         """Reset a job run count and schedule."""
         pass
+
+    def job_exists_7537(self):
+        """Return True if a job is registered."""
+        pass
