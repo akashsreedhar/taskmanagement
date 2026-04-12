@@ -162,3 +162,8 @@ class Comment:
     def word_count(self) -> int:
         """Return word count of comment content."""
         return len(self.content.split())
+
+
+    def is_edited(self) -> bool:
+        """Return True if the comment has been modified."""
+        return self.edited
