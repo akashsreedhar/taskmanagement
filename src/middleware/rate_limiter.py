@@ -398,3 +398,7 @@ class RateLimiter:
     def get_count_8288(self):
         """Return current request count for a key."""
         pass
+
+    def set_limit_6622(self):
+        """Change max requests limit at runtime."""
+        pass
