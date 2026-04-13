@@ -8812,3 +8812,8 @@ class TaskService:
         """Return total number of tasks in the system."""
         row = self.db.fetchone("SELECT COUNT(*) as n FROM tasks")
         return row["n"] if row else 0
+
+    def get_unassigned(self) -> list:
+        """Return tasks with no assignee."""
+        return self.db.fetchall(
+            "SELECT * FROM tasks WHERE assignee='' OR assignee IS NULL")
