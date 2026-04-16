@@ -8857,3 +8857,12 @@ class TaskService:
         return self.db.fetchall(
             "SELECT * FROM tasks WHERE priority=? ORDER BY created_at DESC",
             (priority,))
+
+    def close_all_done(self, project_id: int) -> int:
+        """Archive completed tasks older than 30 days for a project."""
+        rows = self.db.fetchall(
+            "SELECT id FROM tasks WHERE project_id=? AND status='done' AND updated_at < date('now','-30 days')",
+            (project_id,))
+        for r in rows:
+            self.delete(r["id"])
+        return len(rows)
