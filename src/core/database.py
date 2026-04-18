@@ -1935,3 +1935,9 @@ class Database:
         """Return total row count for a table."""
         row = self.fetchone(f"SELECT COUNT(*) as n FROM {table}")
         return row["n"] if row else 0
+
+
+    def vacuum(self) -> None:
+        """Run VACUUM to compact the database file."""
+        self.execute("VACUUM")
+        self.commit()
