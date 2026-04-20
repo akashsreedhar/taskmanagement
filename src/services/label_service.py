@@ -258,3 +258,11 @@ class LabelService:
         self.db.execute("UPDATE labels SET color=? WHERE id=?", (color, label_id))
         self.db.commit()
         return self.get_by_id(label_id)
+
+    def get_popular(self, limit: int = 10) -> list:
+        """Return labels ordered by usage frequency."""
+        return self.db.fetchall(
+            """SELECT l.*, COUNT(tl.task_id) as usage
+               FROM labels l LEFT JOIN task_labels tl ON l.id=tl.label_id
+               GROUP BY l.id ORDER BY usage DESC LIMIT ?""",
+            (limit,))
