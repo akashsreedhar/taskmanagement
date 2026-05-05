@@ -1550,3 +1550,12 @@ class ReportGenerator:
                WHERE status='done' AND assignee!=''
                GROUP BY assignee ORDER BY completed DESC LIMIT ?""",
             (limit,))
+
+    def average_completion_time(self) -> float:
+        """Return average days from creation to completion."""
+        rows = self.db.fetchall(
+            """SELECT julianday(updated_at) - julianday(created_at) as days
+               FROM tasks WHERE status='done'""")
+        if not rows:
+            return 0.0
+        return round(sum(r["days"] for r in rows) / len(rows), 1)
