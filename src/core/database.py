@@ -3191,3 +3191,9 @@ class Database:
             self.connect()
         self._conn.executescript(sql)
         self.commit()
+
+
+    def get_schema(self) -> list:
+        """Return list of table definitions from sqlite_master."""
+        return self.fetchall(
+            "SELECT name, sql FROM sqlite_master WHERE type='table' ORDER BY name")
