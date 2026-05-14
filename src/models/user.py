@@ -1734,3 +1734,8 @@ class User:
         if len(parts) >= 2:
             return (parts[0][0] + parts[-1][0]).upper()
         return name[:2].upper()
+
+
+    def is_admin(self) -> bool:
+        """Return True if user has admin role."""
+        return self.role == "admin"
