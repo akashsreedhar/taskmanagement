@@ -1953,3 +1953,11 @@ class Task:
             self.tags.remove(tag)
             return True
         return False
+
+
+    def is_overdue(self) -> bool:
+        """Return True if task has a past due date and is not done."""
+        from datetime import datetime
+        if not self.due_date:
+            return False
+        return self.due_date < datetime.utcnow() and self.status.value != "done"
