@@ -8886,3 +8886,12 @@ class TaskService:
         """Return tasks with no assignee."""
         return self.db.fetchall(
             "SELECT * FROM tasks WHERE assignee='' OR assignee IS NULL")
+
+    def update_description(self, task_id: int, description: str) -> dict:
+        """Update a task description."""
+        from datetime import datetime
+        self.db.execute(
+            "UPDATE tasks SET description=?, updated_at=? WHERE id=?",
+            (description, datetime.utcnow().isoformat(), task_id))
+        self.db.commit()
+        return self.get_by_id(task_id)
