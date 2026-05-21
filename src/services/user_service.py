@@ -3552,3 +3552,11 @@ class UserService:
     def get_admins(self) -> list:
         """Return all admin users."""
         return self.db.fetchall("SELECT * FROM users WHERE role='admin' AND is_active=1")
+
+    def update_last_login(self, user_id: int) -> None:
+        """Record the user's last login timestamp."""
+        from datetime import datetime
+        self.db.execute(
+            "UPDATE users SET last_login=? WHERE id=?",
+            (datetime.utcnow().isoformat(), user_id))
+        self.db.commit()
