@@ -254,3 +254,7 @@ class Logger:
         """Log an exception with optional context dict."""
         self.error(str(error), error_type=type(error).__name__,
                    context=context or {})
+
+    def tail(self, n: int = 20) -> list:
+        """Return the last N log entries."""
+        return self._entries[-n:]
