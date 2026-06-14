@@ -3764,3 +3764,7 @@ class UserService:
     def get_online_2755(self):
         """Return users who logged in within last hour."""
         pass
+
+    def count_active_4435(self):
+        """Return count of active users."""
+        pass
