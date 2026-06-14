@@ -3760,3 +3760,7 @@ class UserService:
     def get_by_team_7799(self):
         """Return users belonging to a team."""
         pass
+
+    def get_online_2755(self):
+        """Return users who logged in within last hour."""
+        pass
