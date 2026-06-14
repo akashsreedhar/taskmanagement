@@ -3768,3 +3768,7 @@ class UserService:
     def count_active_4435(self):
         """Return count of active users."""
         pass
+
+    def get_managers_6115(self):
+        """Return all manager-role users."""
+        pass
