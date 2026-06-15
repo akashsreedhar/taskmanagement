@@ -2313,3 +2313,8 @@ class Project:
             return -1
         from datetime import datetime
         return max(0, (self.deadline - datetime.utcnow()).days)
+
+
+    def archive(self) -> None:
+        """Mark this project as archived."""
+        self.is_archived = True
