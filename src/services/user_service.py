@@ -3584,3 +3584,7 @@ class UserService:
     def exists(self, username: str) -> bool:
         """Return True if a username is already taken."""
         return self.get_by_username(username) is not None
+
+    def get_inactive(self) -> list:
+        """Return all deactivated users."""
+        return self.db.fetchall("SELECT * FROM users WHERE is_active=0")
