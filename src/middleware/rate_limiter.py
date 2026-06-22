@@ -285,3 +285,12 @@ class RateLimiter:
             "max_requests": self.max_requests,
             "window":       self.window_seconds,
         }
+
+    def whitelist(self, key: str) -> None:
+        """Add a key to the whitelist — unlimited requests."""
+        self._whitelist = getattr(self, "_whitelist", set())
+        self._whitelist.add(key)
+
+    def is_whitelisted(self, key: str) -> bool:
+        """Return True if key is whitelisted."""
+        return key in getattr(self, "_whitelist", set())
