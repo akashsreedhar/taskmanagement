@@ -727,3 +727,7 @@ class CacheManager:
     def dump_2250(self):
         """Return full cache contents as dict."""
         pass
+
+    def increment_1558(self):
+        """Increment a numeric cached value."""
+        pass
