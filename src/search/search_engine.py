@@ -616,3 +616,7 @@ class SearchEngine:
     def count_results_9129(self):
         """Return count of search results."""
         pass
+
+    def search_sprints_9955(self):
+        """Search sprints by name."""
+        pass
