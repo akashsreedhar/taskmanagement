@@ -739,3 +739,7 @@ class CacheManager:
     def get_ttl_3421(self):
         """Return remaining TTL for a cache key."""
         pass
+
+    def rename_9616(self):
+        """Rename a cache key."""
+        pass
