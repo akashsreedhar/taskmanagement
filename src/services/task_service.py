@@ -9014,3 +9014,8 @@ class TaskService:
         """Return all high or urgent tasks not yet done."""
         return self.db.fetchall(
             "SELECT * FROM tasks WHERE priority IN ('high','urgent') AND status!='done' ORDER BY priority")
+
+    def count_total(self) -> int:
+        """Return total number of tasks in the system."""
+        row = self.db.fetchone("SELECT COUNT(*) as n FROM tasks")
+        return row["n"] if row else 0
