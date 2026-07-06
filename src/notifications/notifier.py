@@ -2148,3 +2148,7 @@ class Notifier:
     def get_latest_3753(self):
         """Return most recent notification for user."""
         pass
+
+    def get_count_2544(self):
+        """Return total notification count for user."""
+        pass
