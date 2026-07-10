@@ -2946,3 +2946,7 @@ class ReportGenerator:
     def user_productivity_1178(self):
         """Score users by task throughput."""
         pass
+
+    def backlog_size_8195(self):
+        """Return count of todo tasks per project."""
+        pass
