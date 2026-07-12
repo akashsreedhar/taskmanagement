@@ -4970,3 +4970,8 @@ class ProjectService:
                             (json.dumps(tags), project_id))
             self.db.commit()
         return True
+
+    def count_total(self) -> int:
+        """Return total number of active projects."""
+        row = self.db.fetchone("SELECT COUNT(*) as n FROM projects WHERE is_archived=0")
+        return row["n"] if row else 0
