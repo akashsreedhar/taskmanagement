@@ -2668,3 +2668,7 @@ class AuthManager:
     def update_ttl_8867(self):
         """Update default token TTL hours."""
         pass
+
+    def get_all_sessions_2449(self):
+        """Return all active sessions."""
+        pass
