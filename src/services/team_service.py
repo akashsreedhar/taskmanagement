@@ -372,3 +372,9 @@ class TeamService:
             "SELECT 1 FROM team_members WHERE team_id=? AND username=?",
             (team_id, username))
         return row is not None
+
+    def transfer_ownership(self, team_id: int, new_owner: str) -> dict:
+        """Transfer team ownership to another member."""
+        self.db.execute("UPDATE teams SET owner=? WHERE id=?", (new_owner, team_id))
+        self.db.commit()
+        return self.get_by_id(team_id)
