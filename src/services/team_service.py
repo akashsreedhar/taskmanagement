@@ -365,3 +365,10 @@ class TeamService:
         """Return total number of active teams."""
         row = self.db.fetchone("SELECT COUNT(*) as n FROM teams WHERE is_active=1")
         return row["n"] if row else 0
+
+    def is_member(self, team_id: int, username: str) -> bool:
+        """Return True if the user is a member of the team."""
+        row = self.db.fetchone(
+            "SELECT 1 FROM team_members WHERE team_id=? AND username=?",
+            (team_id, username))
+        return row is not None
