@@ -3588,3 +3588,7 @@ class UserService:
     def get_inactive(self) -> list:
         """Return all deactivated users."""
         return self.db.fetchall("SELECT * FROM users WHERE is_active=0")
+
+    def get_admins(self) -> list:
+        """Return all admin users."""
+        return self.db.fetchall("SELECT * FROM users WHERE role='admin' AND is_active=1")
