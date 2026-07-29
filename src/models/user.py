@@ -1237,3 +1237,14 @@ class User:
     def display_name(self) -> str:
         """Return full name if set, otherwise username."""
         return self.full_name if self.full_name else self.username
+
+
+    def has_permission(self, action: str) -> bool:
+        """Check if user role permits an action."""
+        permissions = {
+            "admin":   ["read", "write", "delete", "manage"],
+            "manager": ["read", "write", "manage"],
+            "member":  ["read", "write"],
+            "viewer":  ["read"],
+        }
+        return action in permissions.get(self.role, [])
