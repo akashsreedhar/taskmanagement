@@ -2680,3 +2680,7 @@ class AuthManager:
     def get_session_age_3916(self):
         """Return age in minutes of a session."""
         pass
+
+    def update_ttl_8867(self):
+        """Update default token TTL hours."""
+        pass
