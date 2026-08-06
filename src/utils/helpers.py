@@ -3706,3 +3706,7 @@ def compute_sla_breach(task: dict) -> bool:
     def clamp_3828(self):
         """Clamp a number within min/max bounds."""
         pass
+
+    def format_date_2046(self):
+        """Format datetime as human-readable string."""
+        pass
