@@ -3713,3 +3713,11 @@ class ProjectService:
             "SELECT DISTINCT assignee FROM tasks WHERE project_id=? AND assignee!=''",
             (project_id,))
         return [r["assignee"] for r in rows]
+
+    def completion_rate(self, project_id: int) -> float:
+        """Return percentage of completed tasks in project."""
+        counts = self.get_task_count(project_id)
+        total = sum(counts.values())
+        if total == 0:
+            return 0.0
+        return round(counts.get("done", 0) / total * 100, 1)
