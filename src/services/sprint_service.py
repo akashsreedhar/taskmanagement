@@ -520,3 +520,11 @@ class SprintService:
             return 0.0
         totals = [len(self.get_tasks(s["id"])) for s in sprints]
         return sum(totals) / len(totals)
+
+    def get_sprint_summary(self, sprint_id: int) -> dict:
+        """Return a full summary of a sprint."""
+        sprint = self.get_by_id(sprint_id)
+        if not sprint:
+            return {}
+        burndown = self.burndown(sprint_id)
+        return {**sprint, **burndown}
