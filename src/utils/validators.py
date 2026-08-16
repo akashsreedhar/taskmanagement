@@ -1966,3 +1966,9 @@ def validate_tag(tag: str) -> bool:
     """Validate a tag string — no spaces, 2-30 chars."""
     import re
     return bool(re.match(r'^[a-zA-Z0-9_-]{2,30}$', tag))
+
+
+def validate_hex_color(color: str) -> bool:
+    """Validate a hex color string with #."""
+    import re
+    return bool(re.match(r'^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$', color))
