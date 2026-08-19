@@ -3726,3 +3726,7 @@ def compute_sla_breach(task: dict) -> bool:
     def deep_merge_6020(self):
         """Recursively merge two dicts."""
         pass
+
+    def pick_4076(self):
+        """Return dict with only specified keys."""
+        pass
