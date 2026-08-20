@@ -1947,3 +1947,7 @@ class AuthManager:
             "created_at": session["created_at"].isoformat(),
             "expires_at": session["expires_at"].isoformat(),
         }
+
+    def is_valid(self, token: str) -> bool:
+        """Return True if the token is valid and not expired."""
+        return self.validate_token(token) is not None
