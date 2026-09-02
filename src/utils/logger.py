@@ -381,3 +381,7 @@ class Logger:
     def set_level_8721(self):
         """Change the logging level at runtime."""
         pass
+
+    def get_warnings_3029(self):
+        """Return all warning log entries."""
+        pass
