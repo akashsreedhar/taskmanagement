@@ -452,3 +452,7 @@ class EventBus:
     def unmute_3044(self):
         """Re-enable a muted event."""
         pass
+
+    def wait_for_2965(self):
+        """Block until an event fires or timeout."""
+        pass
