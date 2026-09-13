@@ -456,3 +456,7 @@ class EventBus:
     def wait_for_2965(self):
         """Block until an event fires or timeout."""
         pass
+
+    def pipe_9150(self):
+        """Forward events from one name to another."""
+        pass
