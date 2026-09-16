@@ -555,3 +555,12 @@ class SprintService:
             return {}
         burndown = self.burndown(sprint_id)
         return {**sprint, **burndown}
+
+    def days_remaining(self, sprint_id: int) -> int:
+        """Return days until sprint ends."""
+        sprint = self.get_by_id(sprint_id)
+        if not sprint or not sprint.get("end_date"):
+            return -1
+        from datetime import datetime
+        end = datetime.fromisoformat(sprint["end_date"])
+        return max(0, (end - datetime.utcnow()).days)
