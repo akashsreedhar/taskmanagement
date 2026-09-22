@@ -7005,3 +7005,12 @@ class TaskService:
             (due_date, datetime.utcnow().isoformat(), task_id))
         self.db.commit()
         return self.get_by_id(task_id)
+
+    def get_upcoming(self, days: int = 7) -> list:
+        """Return tasks due within the next N days."""
+        from datetime import datetime, timedelta
+        now = datetime.utcnow().isoformat()
+        future = (datetime.utcnow() + timedelta(days=days)).isoformat()
+        return self.db.fetchall(
+            "SELECT * FROM tasks WHERE due_date BETWEEN ? AND ? AND status != 'done'",
+            (now, future))
