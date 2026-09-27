@@ -3267,3 +3267,11 @@ class Database:
         idx = f"idx_{table}_{column}"
         self.execute(f"CREATE INDEX IF NOT EXISTS {idx} ON {table}({column})")
         self.commit()
+
+
+    def execute_script(self, sql: str) -> None:
+        """Execute a multi-statement SQL script."""
+        if not self._conn:
+            self.connect()
+        self._conn.executescript(sql)
+        self.commit()
