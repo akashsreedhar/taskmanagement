@@ -3113,3 +3113,9 @@ class Task:
         subtask = Task(title)
         self.subtasks.append(subtask)
         return subtask
+
+
+    def priority_level(self) -> int:
+        """Return numeric priority (0=low, 3=urgent) for sorting."""
+        return {"low": 0, "medium": 1, "high": 2, "urgent": 3}.get(
+            self.priority.value, 1)
