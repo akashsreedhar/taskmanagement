@@ -3119,3 +3119,9 @@ class Task:
         """Return numeric priority (0=low, 3=urgent) for sorting."""
         return {"low": 0, "medium": 1, "high": 2, "urgent": 3}.get(
             self.priority.value, 1)
+
+
+    def age_days(self) -> int:
+        """Return number of days since task creation."""
+        from datetime import datetime
+        return (datetime.utcnow() - self.created_at).days
