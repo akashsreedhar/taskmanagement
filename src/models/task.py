@@ -3125,3 +3125,10 @@ class Task:
         """Return number of days since task creation."""
         from datetime import datetime
         return (datetime.utcnow() - self.created_at).days
+
+
+    def add_subtask(self, title: str) -> "Task":
+        """Create and attach a subtask."""
+        subtask = Task(title)
+        self.subtasks.append(subtask)
+        return subtask
