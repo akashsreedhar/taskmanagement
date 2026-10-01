@@ -3640,3 +3640,7 @@ class UserService:
             "UPDATE users SET last_login=? WHERE id=?",
             (datetime.utcnow().isoformat(), user_id))
         self.db.commit()
+
+    def exists(self, username: str) -> bool:
+        """Return True if a username is already taken."""
+        return self.get_by_username(username) is not None
