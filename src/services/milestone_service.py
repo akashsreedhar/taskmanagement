@@ -338,3 +338,10 @@ class MilestoneService:
         now = datetime.utcnow().isoformat()
         return self.db.fetchall(
             "SELECT * FROM milestones WHERE due_date<? AND is_closed=0", (now,))
+
+    def update_due_date(self, milestone_id: int, due_date: str) -> dict:
+        """Update a milestone due date."""
+        self.db.execute(
+            "UPDATE milestones SET due_date=? WHERE id=?", (due_date, milestone_id))
+        self.db.commit()
+        return self.get_by_id(milestone_id)
