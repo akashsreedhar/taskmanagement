@@ -2611,3 +2611,11 @@ class Database:
             return True
         except Exception:
             return False
+
+
+    def table_exists(self, table_name: str) -> bool:
+        """Return True if a table exists in the database."""
+        row = self.fetchone(
+            "SELECT name FROM sqlite_master WHERE type='table' AND name=?",
+            (table_name,))
+        return row is not None
