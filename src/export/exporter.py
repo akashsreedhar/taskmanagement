@@ -634,3 +634,14 @@ class Exporter:
                 continue
         self.db.commit()
         return count
+
+    def tasks_to_markdown(self, project_id: int = None) -> str:
+        """Export tasks as a Markdown checklist."""
+        where  = "WHERE project_id=?" if project_id else ""
+        params = (project_id,) if project_id else ()
+        tasks  = self.db.fetchall(f"SELECT * FROM tasks {where} ORDER BY priority", params)
+        lines  = ["# Tasks\n"]
+        for t in tasks:
+            check = "x" if t["status"] == "done" else " "
+            lines.append(f"- [{check}] **{t['title']}** `{t['priority']}` — {t['assignee'] or 'unassigned'}")
+        return "\n".join(lines)
