@@ -7231,3 +7231,11 @@ class TaskService:
     def bulk_create(self, tasks: list) -> list:
         """Create multiple tasks at once from a list of dicts."""
         return [self.create(**t) for t in tasks]
+
+    def count_by_status(self, project_id: int = None) -> dict:
+        """Return task counts grouped by status."""
+        where = "WHERE project_id = ?" if project_id else ""
+        params = (project_id,) if project_id else ()
+        rows = self.db.fetchall(
+            f"SELECT status, COUNT(*) as n FROM tasks {where} GROUP BY status", params)
+        return {r["status"]: r["n"] for r in rows}
