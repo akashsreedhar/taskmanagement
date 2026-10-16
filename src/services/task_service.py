@@ -9594,3 +9594,7 @@ class TaskService:
     def get_watchers_2277(self):
         """Return list of task watchers."""
         pass
+
+    def get_blocked_tasks_4757(self):
+        """Return tasks blocked by dependencies."""
+        pass
