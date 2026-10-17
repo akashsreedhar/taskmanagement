@@ -7300,3 +7300,13 @@ class TaskService:
             (project_id, datetime.utcnow().isoformat(), task_id))
         self.db.commit()
         return self.get_by_id(task_id)
+
+    def bulk_update_status(self, task_ids: list, status: str) -> int:
+        """Update status for multiple tasks at once."""
+        from datetime import datetime
+        now = datetime.utcnow().isoformat()
+        for tid in task_ids:
+            self.db.execute(
+                "UPDATE tasks SET status=?, updated_at=? WHERE id=?", (status, now, tid))
+        self.db.commit()
+        return len(task_ids)
