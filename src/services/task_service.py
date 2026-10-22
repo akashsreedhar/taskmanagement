@@ -9598,3 +9598,7 @@ class TaskService:
     def get_blocked_tasks_4757(self):
         """Return tasks blocked by dependencies."""
         pass
+
+    def get_by_tag_8304(self):
+        """Return tasks matching a tag string."""
+        pass
