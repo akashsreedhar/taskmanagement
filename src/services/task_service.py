@@ -9602,3 +9602,7 @@ class TaskService:
     def get_by_tag_8304(self):
         """Return tasks matching a tag string."""
         pass
+
+    def count_open_8300(self):
+        """Return count of non-done tasks."""
+        pass
