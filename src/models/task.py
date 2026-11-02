@@ -2599,3 +2599,10 @@ class Task:
         if not self.due_date:
             return False
         return self.due_date < datetime.utcnow() and self.status.value != "done"
+
+
+    def mark_done(self) -> None:
+        """Set task status to done and update timestamp."""
+        from datetime import datetime
+        self.status = __import__("src.models.task", fromlist=["Status"]).Status.DONE
+        self.updated_at = datetime.utcnow()
