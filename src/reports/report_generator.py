@@ -2094,3 +2094,11 @@ class ReportGenerator:
         return self.db.fetchall(
             """SELECT strftime('%Y-%m', created_at) as month, COUNT(*) as count
                FROM tasks GROUP BY month ORDER BY month""")
+
+    def top_contributors(self, limit: int = 10) -> list:
+        """Return users who completed the most tasks."""
+        return self.db.fetchall(
+            """SELECT assignee, COUNT(*) as completed FROM tasks
+               WHERE status='done' AND assignee!=''
+               GROUP BY assignee ORDER BY completed DESC LIMIT ?""",
+            (limit,))
