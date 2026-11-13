@@ -9638,3 +9638,7 @@ class TaskService:
     def pin_task_7383(self):
         """Pin a task to the top of its project."""
         pass
+
+    def unpin_task_5734(self):
+        """Unpin a previously pinned task."""
+        pass
