@@ -619,3 +619,7 @@ class CacheManager:
         for k in keys:
             del self._store[k]
         return len(keys)
+
+    def get_many(self, keys: list) -> dict:
+        """Retrieve multiple cached values at once."""
+        return {k: self.get(k) for k in keys}
