@@ -345,3 +345,11 @@ class RateLimiter:
     def is_whitelisted(self, key: str) -> bool:
         """Return True if key is whitelisted."""
         return key in getattr(self, "_whitelist", set())
+
+    def get_stats(self) -> dict:
+        """Return rate limiter statistics across all keys."""
+        return {
+            "total_keys":  len(self._buckets),
+            "max_requests": self.max_requests,
+            "window":       self.window_seconds,
+        }
