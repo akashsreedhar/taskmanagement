@@ -3573,3 +3573,12 @@ def compute_sla_breach(task: dict) -> bool:
     thresholds = {"urgent": 4, "high": 24, "medium": 72, "low": 168}
     limit = thresholds.get(task.get("priority","medium"), 72)
     return age_hours > limit and task.get("status") != "done"
+
+
+def build_kanban_board(tasks: list) -> dict:
+    """Group tasks by status for kanban display."""
+    board = {"todo": [], "in_progress": [], "review": [], "done": [], "cancelled": []}
+    for task in tasks:
+        status = task.get("status", "todo")
+        board.setdefault(status, []).append(task)
+    return board
