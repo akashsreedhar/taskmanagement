@@ -318,3 +318,9 @@ class Logger:
     def tail(self, n: int = 20) -> list:
         """Return the last N log entries."""
         return self._entries[-n:]
+
+    def log_request(self, method: str, path: str, status: int,
+                    duration_ms: float, user: str = "") -> None:
+        """Log an HTTP-style request entry."""
+        self._log("INFO", f"{method} {path} {status} {duration_ms:.1f}ms",
+                  user=user, status=status, duration_ms=duration_ms)
