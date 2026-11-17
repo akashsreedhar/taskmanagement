@@ -2871,3 +2871,14 @@ class ReportGenerator:
             """SELECT l.name, l.color, COUNT(tl.task_id) as count
                FROM labels l LEFT JOIN task_labels tl ON l.id=tl.label_id
                GROUP BY l.id ORDER BY count DESC""")
+
+    def daily_activity(self, days: int = 30) -> list:
+        """Return task creation and completion counts per day."""
+        return self.db.fetchall(
+            """SELECT date(created_at) as day,
+               COUNT(*) as created,
+               SUM(CASE WHEN status='done' THEN 1 ELSE 0 END) as completed
+               FROM tasks
+               WHERE created_at >= date('now', ?)
+               GROUP BY day ORDER BY day""",
+            (f"-{days} days",))
