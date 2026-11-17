@@ -2613,3 +2613,10 @@ class AuthManager:
             return ""
         self.revoke_token(old_token)
         return self.create_session(session["user_id"], session["username"])
+
+    def session_count(self, user_id: int) -> int:
+        """Return number of active sessions for a user."""
+        from datetime import datetime
+        now = datetime.utcnow()
+        return sum(1 for s in self._sessions.values()
+                   if s["user_id"] == user_id and s["expires_at"] > now)
