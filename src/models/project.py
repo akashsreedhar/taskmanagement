@@ -2014,3 +2014,15 @@ class Project:
     def is_member(self, username: str) -> bool:
         """Return True if the username is a member of this project."""
         return username in self.members or username == self.owner
+
+
+    def set_deadline(self, deadline_str: str) -> bool:
+        """Parse and set the project deadline from a date string."""
+        from datetime import datetime
+        for fmt in ("%Y-%m-%d", "%d/%m/%Y"):
+            try:
+                self.deadline = datetime.strptime(deadline_str, fmt)
+                return True
+            except ValueError:
+                continue
+        return False
