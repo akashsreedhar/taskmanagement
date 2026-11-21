@@ -3323,3 +3323,10 @@ class Database:
         """Return list of table definitions from sqlite_master."""
         return self.fetchall(
             "SELECT name, sql FROM sqlite_master WHERE type='table' ORDER BY name")
+
+
+    def add_index(self, table: str, column: str) -> None:
+        """Create an index on a table column if it does not exist."""
+        idx = f"idx_{table}_{column}"
+        self.execute(f"CREATE INDEX IF NOT EXISTS {idx} ON {table}({column})")
+        self.commit()
