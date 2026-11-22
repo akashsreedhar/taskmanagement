@@ -7606,3 +7606,8 @@ class TaskService:
         self.db.commit()
         return {"id": cursor.lastrowid, "task_id": task_id,
                 "author": author, "content": content, "created_at": now}
+
+    def get_comments(self, task_id: int) -> list:
+        """Return all comments for a task."""
+        return self.db.fetchall(
+            "SELECT * FROM comments WHERE task_id=? ORDER BY created_at", (task_id,))
