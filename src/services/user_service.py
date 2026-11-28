@@ -3796,3 +3796,7 @@ class UserService:
     def get_managers_6115(self):
         """Return all manager-role users."""
         pass
+
+    def get_viewers_9210(self):
+        """Return all viewer-role users."""
+        pass
