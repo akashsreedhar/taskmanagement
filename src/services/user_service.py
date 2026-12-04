@@ -3804,3 +3804,7 @@ class UserService:
     def update_email_3057(self):
         """Update a user email address."""
         pass
+
+    def get_by_team_7799(self):
+        """Return users belonging to a team."""
+        pass
