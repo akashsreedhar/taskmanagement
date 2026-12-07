@@ -9323,3 +9323,14 @@ class TaskService:
         """Return tasks completed within the last 7 days."""
         return self.db.fetchall(
             "SELECT * FROM tasks WHERE status='done' AND updated_at >= date('now','-7 days')")
+
+    def bulk_assign(self, task_ids: list, assignee: str) -> int:
+        """Assign multiple tasks to one person."""
+        from datetime import datetime
+        now = datetime.utcnow().isoformat()
+        for tid in task_ids:
+            self.db.execute(
+                "UPDATE tasks SET assignee=?, updated_at=? WHERE id=?",
+                (assignee, now, tid))
+        self.db.commit()
+        return len(task_ids)
