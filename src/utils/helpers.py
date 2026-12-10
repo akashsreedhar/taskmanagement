@@ -2817,3 +2817,9 @@ def merge_dicts(*dicts) -> dict:
     for d in dicts:
         result.update(d)
     return result
+
+
+def sort_tasks_by_priority(tasks: list) -> list:
+    """Sort tasks by priority: urgent > high > medium > low."""
+    order = {"urgent": 0, "high": 1, "medium": 2, "low": 3}
+    return sorted(tasks, key=lambda t: order.get(t.get("priority", "low"), 4))
