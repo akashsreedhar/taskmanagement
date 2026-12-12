@@ -2168,3 +2168,7 @@ class Notifier:
     def get_count_2544(self):
         """Return total notification count for user."""
         pass
+
+    def delete_old_9983(self):
+        """Delete notifications older than N days."""
+        pass
