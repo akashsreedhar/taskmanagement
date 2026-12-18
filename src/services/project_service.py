@@ -5106,3 +5106,17 @@ class ProjectService:
         return self.db.fetchall(
             "SELECT * FROM projects WHERE is_archived=0 ORDER BY created_at DESC LIMIT ?",
             (limit,))
+
+    def add_tag(self, project_id: int, tag: str) -> bool:
+        """Add a tag to a project."""
+        proj = self.get_by_id(project_id)
+        if not proj:
+            return False
+        import json
+        tags = json.loads(proj.get("tags", "[]") or "[]")
+        if tag not in tags:
+            tags.append(tag)
+            self.db.execute("UPDATE projects SET tags=? WHERE id=?",
+                            (json.dumps(tags), project_id))
+            self.db.commit()
+        return True
