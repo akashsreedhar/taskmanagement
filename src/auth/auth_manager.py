@@ -2320,3 +2320,14 @@ class AuthManager:
             return False
         session["expires_at"] += timedelta(hours=hours)
         return True
+
+    def get_session_info(self, token: str) -> dict:
+        """Return non-sensitive session metadata."""
+        session = self._sessions.get(token)
+        if not session:
+            return {}
+        return {
+            "username":   session["username"],
+            "created_at": session["created_at"].isoformat(),
+            "expires_at": session["expires_at"].isoformat(),
+        }
