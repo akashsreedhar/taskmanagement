@@ -1555,3 +1555,8 @@ def validate_color(color: str) -> bool:
     """Validate a hex color string."""
     import re
     return bool(re.match(r'^#[0-9a-fA-F]{3,6}$', color))
+
+
+def validate_role(role: str) -> bool:
+    """Validate a user role string."""
+    return role in ("admin", "manager", "member", "viewer")
